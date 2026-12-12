@@ -678,33 +678,40 @@ textarea {
   white-space: nowrap;
 }
 
-.cat-필독 {
-  background: var(--danger-soft);
-  color: var(--danger);
+.cat-필독,
+.cat-시험\/과제 {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cat-행사\/모임 {
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .cat-국가고시,
 .cat-시험\/국시,
-.cat-외부실습 {
-  background: var(--cnu-soft);
-  color: var(--cnu-blue);
-}
-
 .cat-임상실습 {
-  background: var(--teal-soft);
-  color: var(--teal);
+  background: #dbeafe;
+  color: #1d4ed8;
 }
 
+.cat-진료지원,
 .cat-학사\/졸업,
 .cat-시험\/평가 {
-  background: var(--indigo-soft);
-  color: var(--indigo);
+  background: #ede9fe;
+  color: #6d28d9;
 }
 
-.cat-행사\/모임,
+.cat-현장실습,
 .cat-세미나\/기타 {
-  background: var(--amber-soft);
-  color: var(--amber);
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.cat-외부실습 {
+  background: var(--teal-soft);
+  color: var(--teal);
 }
 
 .pin-badge {
@@ -1027,23 +1034,32 @@ textarea {
   flex-shrink: 0;
 }
 
-.cat-dot-임상실습 {
-  background: var(--teal);
+.cat-dot-시험\/과제 {
+  background: #dc2626;
 }
 
-.cat-dot-시험\/국시,
-.cat-dot-외부실습 {
-  background: var(--cnu-blue);
+.cat-dot-행사\/모임 {
+  background: #16a34a;
 }
 
+.cat-dot-임상실습,
+.cat-dot-시험\/국시 {
+  background: #2563eb;
+}
+
+.cat-dot-진료지원,
 .cat-dot-학사\/졸업,
 .cat-dot-시험\/평가 {
-  background: var(--indigo);
+  background: #7c3aed;
 }
 
-.cat-dot-행사\/모임,
+.cat-dot-현장실습,
 .cat-dot-세미나\/기타 {
   background: #d97706;
+}
+
+.cat-dot-외부실습 {
+  background: var(--teal);
 }
 
 /* ==================== GROUP SCHEDULE (1~8조) ==================== */

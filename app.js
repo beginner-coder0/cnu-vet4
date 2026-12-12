@@ -2,8 +2,8 @@
   "use strict";
 
   const NOTICE_CATEGORIES = ["전체", "필독", "국가고시", "임상실습", "학사/졸업", "행사/모임"];
-  const EVENT_CATEGORIES = ["전체", "임상실습", "시험/국시", "학사/졸업", "행사/모임"];
-  const GROUP_EVENT_CATEGORIES = ["전체", "임상실습", "외부실습", "시험/평가", "세미나/기타"];
+  const EVENT_CATEGORIES = ["전체", "시험/과제", "행사/모임"];
+  const GROUP_EVENT_CATEGORIES = ["전체", "임상실습", "진료지원", "현장실습"];
   const GROUP_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8];
   const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -279,8 +279,58 @@
     });
   }
 
+  function parseTimeMinutes(timeText) {
+    const raw = String(timeText || "").trim();
+    if (!raw) return 9999;
+
+    // Take the start portion before range separators (~, -, –, —)
+    const startPart = raw.split(/[~–—]|\s*-\s*/)[0].trim();
+
+    // 1. Standard HH:MM (optionally prefixed/suffixed with 오전/오후/AM/PM)
+    let m = /(?:(오전|오후|am|pm)\s*)?(\d{1,2})\s*:\s*(\d{2})(?:\s*(am|pm))?/i.exec(startPart);
+    if (m) {
+      const meridiem = (m[1] || m[4] || "").toLowerCase();
+      let hour = Number(m[2]);
+      const min = Number(m[3]);
+      if (hour >= 0 && hour <= 24 && min >= 0 && min < 60) {
+        if ((meridiem === "오후" || meridiem === "pm") && hour < 12) hour += 12;
+        if ((meridiem === "오전" || meridiem === "am") && hour === 12) hour = 0;
+        return hour * 60 + min;
+      }
+    }
+
+    // 2. Korean format: 오전 9시 30분 / 오후 2시 / 14시 30분 / 9시
+    m = /(?:(오전|오후)\s*)?(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분?)?/i.exec(startPart);
+    if (m) {
+      const meridiem = m[1] || "";
+      let hour = Number(m[2]);
+      const min = m[3] ? Number(m[3]) : 0;
+      if (hour >= 0 && hour <= 24 && min >= 0 && min < 60) {
+        if (meridiem === "오후" && hour < 12) hour += 12;
+        if (meridiem === "오전" && hour === 12) hour = 0;
+        return hour * 60 + min;
+      }
+    }
+
+    return 9999;
+  }
+
   function sortEvents(list) {
     return [...list].sort((a, b) => {
+      const sCmp = String(a.start_date || "").localeCompare(String(b.start_date || ""));
+      if (sCmp !== 0) return sCmp;
+      const tDiff = parseTimeMinutes(a.time_text) - parseTimeMinutes(b.time_text);
+      if (tDiff !== 0) return tDiff;
+      const eCmp = String(a.end_date || "").localeCompare(String(b.end_date || ""));
+      if (eCmp !== 0) return eCmp;
+      return (Number(a.id) || 0) - (Number(b.id) || 0);
+    });
+  }
+
+  function sortEventsByTimeOfDay(list) {
+    return [...list].sort((a, b) => {
+      const tDiff = parseTimeMinutes(a.time_text) - parseTimeMinutes(b.time_text);
+      if (tDiff !== 0) return tDiff;
       const sCmp = String(a.start_date || "").localeCompare(String(b.start_date || ""));
       if (sCmp !== 0) return sCmp;
       const eCmp = String(a.end_date || "").localeCompare(String(b.end_date || ""));
@@ -1058,7 +1108,9 @@
   }
 
   function getEventsOnDate(ymd, eventsList) {
-    return eventsList.filter((ev) => ymd >= ev.start_date && ymd <= (ev.end_date || ev.start_date));
+    return sortEventsByTimeOfDay(
+      eventsList.filter((ev) => ymd >= ev.start_date && ymd <= (ev.end_date || ev.start_date))
+    );
   }
 
   function renderCalendar() {
@@ -1680,7 +1732,9 @@
       $("btnSaveEvent").textContent = "수정 저장";
       $("editEventId").value = ev.id;
       $("eventTitleInput").value = ev.title;
-      $("eventCategoryInput").value = ev.category;
+      $("eventCategoryInput").value = EVENT_CATEGORIES.includes(ev.category)
+        ? ev.category
+        : "시험/과제";
       $("eventStartDateInput").value = ev.start_date;
       $("eventEndDateInput").value = ev.end_date || ev.start_date;
       $("eventTimeInput").value = ev.time_text || "";
@@ -1729,7 +1783,9 @@
       $("editGroupEventId").value = ev.id;
       setGroupPickerChecked(ev.groups || [state.selectedGroup]);
       $("groupEventTitleInput").value = ev.title;
-      $("groupEventCategoryInput").value = ev.category;
+      $("groupEventCategoryInput").value = GROUP_EVENT_CATEGORIES.includes(ev.category)
+        ? ev.category
+        : "임상실습";
       $("groupEventStartDateInput").value = ev.start_date;
       $("groupEventEndDateInput").value = ev.end_date || ev.start_date;
       $("groupEventTimeInput").value = ev.time_text || "";
