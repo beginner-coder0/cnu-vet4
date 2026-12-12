@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:28:16",
+  "updated_at": "2026-12-13 01:28:20",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -71,20 +71,6 @@
     }
   ],
   "events": [
-    {
-      "id": 3,
-      "title": "졸업논문 최종본 및 서류 제출 마감",
-      "category": "학사/졸업",
-      "start_date": "2026-12-21",
-      "end_date": "2026-12-24",
-      "time_text": "17:00 마감",
-      "location": "수의과대학 행정실",
-      "description": "졸업논문 최종본과 지도교수 확인서를 기한 내에 제출해 주세요.",
-      "images": [],
-      "files": [],
-      "created_at": "2026-12-12 20:49:52",
-      "updated_at": "2026-12-12 20:49:52"
-    },
     {
       "id": 4,
       "title": "동계 부속동물병원 임상로테이션",
