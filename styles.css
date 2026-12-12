@@ -684,7 +684,8 @@ textarea {
 }
 
 .cat-국가고시,
-.cat-시험\/국시 {
+.cat-시험\/국시,
+.cat-외부실습 {
   background: var(--cnu-soft);
   color: var(--cnu-blue);
 }
@@ -694,12 +695,14 @@ textarea {
   color: var(--teal);
 }
 
-.cat-학사\/졸업 {
+.cat-학사\/졸업,
+.cat-시험\/평가 {
   background: var(--indigo-soft);
   color: var(--indigo);
 }
 
-.cat-행사\/모임 {
+.cat-행사\/모임,
+.cat-세미나\/기타 {
   background: var(--amber-soft);
   color: var(--amber);
 }
@@ -1028,16 +1031,245 @@ textarea {
   background: var(--teal);
 }
 
-.cat-dot-시험\/국시 {
+.cat-dot-시험\/국시,
+.cat-dot-외부실습 {
   background: var(--cnu-blue);
 }
 
-.cat-dot-학사\/졸업 {
+.cat-dot-학사\/졸업,
+.cat-dot-시험\/평가 {
   background: var(--indigo);
 }
 
-.cat-dot-행사\/모임 {
+.cat-dot-행사\/모임,
+.cat-dot-세미나\/기타 {
   background: #d97706;
+}
+
+/* ==================== GROUP SCHEDULE (1~8조) ==================== */
+
+.section-subtitle {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.group-title-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--cnu-blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.group-selector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.group-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.group-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 56px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.group-tab:hover {
+  border-color: var(--cnu-soft-border);
+  color: var(--cnu-blue);
+}
+
+.group-tab.active {
+  background: var(--cnu-blue);
+  border-color: var(--cnu-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 82, 164, 0.22);
+}
+
+.group-tab-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+.group-tab.active .group-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.group-overlay-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.group-overlay-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--cnu-blue);
+  cursor: pointer;
+}
+
+.group-cat-tabs {
+  margin-bottom: 16px;
+}
+
+.event-badges-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.group-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.group-tag-badge.is-common {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.cal-event-pill.is-common-overlay {
+  border: 1px dashed rgba(15, 23, 42, 0.22);
+  opacity: 0.9;
+}
+
+/* Group Picker inside Editor Modal */
+.group-picker-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.group-picker-label-row label {
+  margin-bottom: 0 !important;
+}
+
+.group-picker-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.group-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.group-check-pill {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  margin-bottom: 0 !important;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700 !important;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  user-select: none;
+}
+
+.group-check-pill:hover {
+  border-color: var(--cnu-blue);
+  color: var(--cnu-blue);
+}
+
+.group-check-pill input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--cnu-blue);
+  cursor: pointer;
+}
+
+.group-check-pill:has(input:checked) {
+  background: var(--cnu-soft);
+  border-color: var(--cnu-blue);
+  color: var(--cnu-blue);
+}
+
+@media (max-width: 720px) {
+  .group-selector-bar {
+    padding: 10px;
+  }
+
+  .group-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+
+  .group-tab {
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .group-overlay-toggle {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .calendar-legend {

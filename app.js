@@ -3,12 +3,15 @@
 
   const NOTICE_CATEGORIES = ["전체", "필독", "국가고시", "임상실습", "학사/졸업", "행사/모임"];
   const EVENT_CATEGORIES = ["전체", "임상실습", "시험/국시", "학사/졸업", "행사/모임"];
+  const GROUP_EVENT_CATEGORIES = ["전체", "임상실습", "외부실습", "시험/평가", "세미나/기타"];
+  const GROUP_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8];
   const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
 
   const MAX_IMAGES = 6;
   const MAX_FILES = 10;
   const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
   const GH_STORAGE_KEY = "cnu_vet4_gh_admin_v1";
+  const MY_GROUP_STORAGE_KEY = "cnu_vet4_my_group_v1";
 
   const ALLOWED_FILE_EXTS = new Set([
     "pdf",
@@ -50,6 +53,7 @@
     settings: {},
     notices: [],
     events: [],
+    groupEvents: [],
     isAdmin: false,
     todayStr: "",
     noticeCategory: "전체",
@@ -58,11 +62,19 @@
     calYear: 2026,
     calMonth: 11, // 0-indexed (11 = Dec)
     selectedDate: "",
+    selectedGroup: 1,
+    showCommonInGroup: false,
+    groupEventCategory: "전체",
+    groupCalYear: 2026,
+    groupCalMonth: 11,
+    groupSelectedDate: "",
     activeNotice: null,
     noticeDraftImages: [],
     noticeDraftFiles: [],
     eventDraftImages: [],
     eventDraftFiles: [],
+    groupEventDraftImages: [],
+    groupEventDraftFiles: [],
     lightboxImages: [],
     lightboxIndex: 0,
   };
@@ -323,6 +335,34 @@
     }
   }
 
+  function loadStoredMyGroup() {
+    try {
+      const raw = Number(localStorage.getItem(MY_GROUP_STORAGE_KEY));
+      if (GROUP_NUMBERS.includes(raw)) return raw;
+    } catch {
+      // Ignore
+    }
+    return 1;
+  }
+
+  function saveStoredMyGroup(groupNum) {
+    try {
+      localStorage.setItem(MY_GROUP_STORAGE_KEY, String(groupNum));
+    } catch {
+      // Ignore
+    }
+  }
+
+  function formatGroupsLabel(groups) {
+    const nums = Array.isArray(groups)
+      ? groups.map(Number).filter((n) => GROUP_NUMBERS.includes(n)).sort((a, b) => a - b)
+      : [];
+    if (nums.length === 0) return "";
+    if (nums.length === GROUP_NUMBERS.length) return "전 조 (1~8조)";
+    if (nums.length === 1) return `${nums[0]}조`;
+    return `${nums.join("·")}조`;
+  }
+
   // ==================== LOCAL API & GITHUB API ====================
 
   async function api(path, options = {}) {
@@ -481,6 +521,9 @@
       settings: overrides.settings !== undefined ? overrides.settings : state.settings,
       notices: sortNotices(overrides.notices !== undefined ? overrides.notices : state.notices),
       events: sortEvents(overrides.events !== undefined ? overrides.events : state.events),
+      group_events: sortEvents(
+        overrides.group_events !== undefined ? overrides.group_events : state.groupEvents
+      ),
     };
   }
 
@@ -807,6 +850,7 @@
     renderCalendar();
     renderSelectedDayEvents();
     renderUpcomingEvents();
+    renderGroupScheduleAll();
     renderQuickLinksAndInfo();
   }
 
@@ -816,6 +860,8 @@
     $("btnSectionNewNotice").classList.toggle("hidden", !isAdmin);
     $("btnSectionNewEvent").classList.toggle("hidden", !isAdmin);
     $("btnAddEventOnDay").classList.toggle("hidden", !isAdmin);
+    $("btnSectionNewGroupEvent").classList.toggle("hidden", !isAdmin);
+    $("btnAddGroupEventOnDay").classList.toggle("hidden", !isAdmin);
     $("btnEditDday").classList.toggle("hidden", !isAdmin);
     $("btnEditLinks").classList.toggle("hidden", !isAdmin);
     $("btnFooterAdmin").textContent = isAdmin ? "관리자 설정" : "관리자";
@@ -1188,6 +1234,260 @@
     container.innerHTML = upcoming.slice(0, 6).map(renderEventItemHtml).join("");
   }
 
+  // ==================== GROUP SCHEDULE RENDERING (1~8조) ====================
+
+  function renderGroupScheduleAll() {
+    renderGroupSelectorTabs();
+    renderGroupEventFilters();
+    renderGroupCalendar();
+    renderGroupSelectedDayEvents();
+    renderGroupUpcomingEvents();
+  }
+
+  function renderGroupSelectorTabs() {
+    const activeGroup = state.selectedGroup;
+    $("activeGroupTitleBadge").textContent = `${activeGroup}조`;
+    $("groupSelectedKicker").textContent = `${activeGroup}조 선택한 날짜 일정`;
+    $("groupUpcomingHeading").textContent = `${activeGroup}조 다가오는 일정`;
+
+    const container = $("groupSelectorTabs");
+    container.innerHTML = GROUP_NUMBERS.map((num) => {
+      const count = state.groupEvents.filter(
+        (ev) =>
+          Array.isArray(ev.groups) &&
+          ev.groups.map(Number).includes(num) &&
+          (ev.end_date || ev.start_date) >= state.todayStr
+      ).length;
+      const active = activeGroup === num ? "active" : "";
+      return `
+        <button
+          type="button"
+          class="group-tab ${active}"
+          role="tab"
+          aria-selected="${active ? "true" : "false"}"
+          data-select-group="${num}"
+        >
+          <span>${num}조</span>
+          ${count > 0 ? `<span class="group-tab-count">${count}</span>` : ""}
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderGroupEventFilters() {
+    const tabs = $("groupEventFilterTabs");
+    tabs.innerHTML = GROUP_EVENT_CATEGORIES.map((cat) => {
+      const active = state.groupEventCategory === cat ? "active" : "";
+      return `
+        <button type="button" class="filter-tab ${active}" data-group-event-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `;
+    }).join("");
+  }
+
+  function getFilteredGroupEventsOnly() {
+    const g = state.selectedGroup;
+    return state.groupEvents.filter((ev) => {
+      const groups = Array.isArray(ev.groups) ? ev.groups.map(Number) : [];
+      if (!groups.includes(g)) return false;
+      if (state.groupEventCategory !== "전체" && ev.category !== state.groupEventCategory) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function getCombinedGroupCalendarEvents() {
+    const own = getFilteredGroupEventsOnly().map((ev) => ({ ...ev, _isCommon: false }));
+    if (!state.showCommonInGroup) return own;
+    const common = state.events.map((ev) => ({ ...ev, _isCommon: true }));
+    return sortEvents([...own, ...common]);
+  }
+
+  function renderGroupCalendar() {
+    const year = state.groupCalYear;
+    const month = state.groupCalMonth;
+    $("groupCalendarMonthLabel").textContent = `${year}년 ${month + 1}월`;
+
+    const firstDay = new Date(year, month, 1);
+    const startWeekday = firstDay.getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const prevMonthDays = new Date(year, month, 0).getDate();
+
+    const calendarEvents = getCombinedGroupCalendarEvents();
+    const cells = [];
+
+    for (let i = startWeekday - 1; i >= 0; i--) {
+      const d = new Date(year, month - 1, prevMonthDays - i);
+      cells.push({ date: d, outside: true });
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      cells.push({ date: new Date(year, month, day), outside: false });
+    }
+    const remainder = cells.length % 7;
+    if (remainder !== 0) {
+      const needed = 7 - remainder;
+      for (let day = 1; day <= needed; day++) {
+        cells.push({ date: new Date(year, month + 1, day), outside: true });
+      }
+    }
+
+    $("groupCalendarGrid").innerHTML = cells
+      .map(({ date, outside }) => {
+        const ymd = formatYmd(date);
+        const dow = date.getDay();
+        const isToday = ymd === state.todayStr;
+        const isSelected = ymd === state.groupSelectedDate;
+        const dayEvents = getEventsOnDate(ymd, calendarEvents);
+
+        const visibleEvents = dayEvents.slice(0, 2);
+        const moreCount = dayEvents.length - visibleEvents.length;
+
+        const cls = [
+          "cal-cell",
+          outside ? "outside" : "",
+          dow === 0 ? "sun" : "",
+          dow === 6 ? "sat" : "",
+          isToday ? "today" : "",
+          isSelected ? "selected" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        const visibleDots = dayEvents.slice(0, 4);
+
+        return `
+          <button type="button" class="${cls}" data-group-select-date="${ymd}" aria-label="${escapeHtml(formatKoreanDate(ymd))} ${state.selectedGroup}조 일정 ${dayEvents.length}건">
+            <span class="cal-day-num">${date.getDate()}</span>
+            <div class="cal-events">
+              ${visibleEvents
+                .map(
+                  (ev) =>
+                    `<span class="cal-event-pill cat-${escapeHtml(ev.category)} ${ev._isCommon ? "is-common-overlay" : ""}" title="${escapeHtml(ev._isCommon ? `[학과공통] ${ev.title}` : ev.title)}">${ev._isCommon ? "[공통] " : ""}${escapeHtml(ev.title)}</span>`
+                )
+                .join("")}
+              ${moreCount > 0 ? `<span class="cal-more">+${moreCount}건</span>` : ""}
+            </div>
+            ${
+              visibleDots.length > 0
+                ? `<div class="cal-dots" aria-hidden="true">${visibleDots
+                    .map((ev) => `<i class="dot cat-dot-${escapeHtml(ev.category)}"></i>`)
+                    .join("")}</div>`
+                : ""
+            }
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderGroupEventItemHtml(ev) {
+    const badge = computeDdayBadge(ev.start_date, ev.end_date);
+    const isCommon = !!ev._isCommon;
+    const groupTagHtml = isCommon
+      ? `<span class="group-tag-badge is-common">학과 공통</span>`
+      : `<span class="group-tag-badge">${escapeHtml(formatGroupsLabel(ev.groups))}</span>`;
+
+    const adminBtns =
+      state.isAdmin && !isCommon
+        ? `
+          <div class="event-item-actions">
+            <button type="button" class="btn btn-outline btn-xs" data-edit-group-event="${ev.id}">수정</button>
+            <button type="button" class="btn btn-danger-outline btn-xs" data-delete-group-event="${ev.id}">삭제</button>
+          </div>
+        `
+        : "";
+
+    const imgs = Array.isArray(ev.images) ? ev.images : [];
+    const thumbsHtml =
+      imgs.length > 0
+        ? `
+          <div class="event-thumbs">
+            ${imgs
+              .map(
+                (img, idx) => `
+                <button type="button" class="event-thumb-btn" data-open-group-event-img="${ev.id}" data-is-common="${isCommon ? "1" : "0"}" data-img-index="${idx}" title="사진 크게 보기">
+                  <img src="${escapeHtml(resolveAssetUrl(img.url))}" alt="${escapeHtml(img.name || ev.title)}" loading="lazy" />
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+    const files = Array.isArray(ev.files) ? ev.files : [];
+    const filesHtml =
+      files.length > 0
+        ? `
+          <div class="event-files">
+            ${files
+              .map(
+                (f) => `
+                <a
+                  class="event-file-chip"
+                  href="${escapeHtml(resolveDownloadUrl(f))}"
+                  download="${escapeHtml(f.name || "attachment")}"
+                  title="${escapeHtml(f.name || "파일 다운로드")}"
+                >
+                  <span>📎</span>
+                  <span class="event-file-chip-name">${escapeHtml(f.name || "첨부 파일")}</span>
+                </a>
+              `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+    return `
+      <div class="event-item">
+        <div class="event-item-top">
+          <div class="event-badges-left">
+            ${groupTagHtml}
+            <span class="cat-badge cat-${escapeHtml(ev.category)}">${escapeHtml(ev.category)}</span>
+          </div>
+          <span class="event-dday ${badge.cls}">${escapeHtml(badge.text)}</span>
+        </div>
+        <h4 class="event-item-title">${escapeHtml(ev.title)}</h4>
+        <div class="event-item-meta">
+          <span>📅 ${escapeHtml(formatDateRange(ev.start_date, ev.end_date))}</span>
+          ${ev.time_text ? `<span>⏰ ${escapeHtml(ev.time_text)}</span>` : ""}
+          ${ev.location ? `<span>📍 ${escapeHtml(ev.location)}</span>` : ""}
+        </div>
+        ${ev.description ? `<p class="event-item-desc">${escapeHtml(ev.description)}</p>` : ""}
+        ${thumbsHtml}
+        ${filesHtml}
+        ${adminBtns}
+      </div>
+    `;
+  }
+
+  function renderGroupSelectedDayEvents() {
+    $("groupSelectedDateHeading").textContent = formatKoreanDate(state.groupSelectedDate);
+    const dayEvents = getEventsOnDate(state.groupSelectedDate, getCombinedGroupCalendarEvents());
+    const container = $("groupSelectedDayEvents");
+    if (dayEvents.length === 0) {
+      container.innerHTML = `<div class="empty-state compact">${state.selectedGroup}조에 등록된 일정이 없습니다.</div>`;
+      return;
+    }
+    container.innerHTML = dayEvents.map(renderGroupEventItemHtml).join("");
+  }
+
+  function renderGroupUpcomingEvents() {
+    const upcoming = getCombinedGroupCalendarEvents().filter(
+      (ev) => (ev.end_date || ev.start_date) >= state.todayStr
+    );
+    $("groupUpcomingCountLabel").textContent = `${upcoming.length}건`;
+    const container = $("groupUpcomingList");
+    if (upcoming.length === 0) {
+      container.innerHTML = `<div class="empty-state compact">${state.selectedGroup}조의 예정된 로테이션·실습 일정이 없습니다.</div>`;
+      return;
+    }
+    container.innerHTML = upcoming.slice(0, 6).map(renderGroupEventItemHtml).join("");
+  }
+
   function renderQuickLinksAndInfo() {
     const s = state.settings;
     const links = Array.isArray(s.quick_links) ? s.quick_links : [];
@@ -1405,6 +1705,56 @@
     $("eventTitleInput").focus();
   }
 
+  function setGroupPickerChecked(groupNums) {
+    const set = new Set((groupNums || []).map(Number));
+    document.querySelectorAll('#groupPickerGrid input[type="checkbox"]').forEach((chk) => {
+      chk.checked = set.has(Number(chk.value));
+    });
+  }
+
+  function getGroupPickerChecked() {
+    return Array.from(document.querySelectorAll('#groupPickerGrid input[type="checkbox"]:checked'))
+      .map((chk) => Number(chk.value))
+      .filter((n) => GROUP_NUMBERS.includes(n))
+      .sort((a, b) => a - b);
+  }
+
+  function openGroupEventEditor(ev = null, defaultDate = "") {
+    $("groupEventEditorError").classList.add("hidden");
+    $("groupEventImageInput").value = "";
+    $("groupEventFileInput").value = "";
+    if (ev) {
+      $("groupEventEditorTitle").textContent = "조별 일정 수정";
+      $("btnSaveGroupEvent").textContent = "수정 저장";
+      $("editGroupEventId").value = ev.id;
+      setGroupPickerChecked(ev.groups || [state.selectedGroup]);
+      $("groupEventTitleInput").value = ev.title;
+      $("groupEventCategoryInput").value = ev.category;
+      $("groupEventStartDateInput").value = ev.start_date;
+      $("groupEventEndDateInput").value = ev.end_date || ev.start_date;
+      $("groupEventTimeInput").value = ev.time_text || "";
+      $("groupEventLocationInput").value = ev.location || "";
+      $("groupEventDescInput").value = ev.description || "";
+      state.groupEventDraftImages = Array.isArray(ev.images) ? ev.images.map((i) => ({ ...i })) : [];
+      state.groupEventDraftFiles = Array.isArray(ev.files) ? ev.files.map((f) => ({ ...f })) : [];
+    } else {
+      $("groupEventEditorTitle").textContent = "새 조별 일정 추가";
+      $("btnSaveGroupEvent").textContent = "조별 일정 저장";
+      $("editGroupEventId").value = "";
+      $("groupEventEditorForm").reset();
+      setGroupPickerChecked([state.selectedGroup]);
+      const d = defaultDate || state.groupSelectedDate || state.todayStr;
+      $("groupEventStartDateInput").value = d;
+      $("groupEventEndDateInput").value = d;
+      state.groupEventDraftImages = [];
+      state.groupEventDraftFiles = [];
+    }
+    renderUploadPreview("groupEventDraftImages", "groupEventImagePreview", "groupEventImageStatus");
+    renderFileUploadPreview("groupEventDraftFiles", "groupEventFilePreview", "groupEventFileStatus");
+    openModal("groupEventEditorModal");
+    $("groupEventTitleInput").focus();
+  }
+
   function openSettingsModal(initialTab = "general") {
     const s = state.settings;
     $("setSiteTitle").value = s.site_title || "";
@@ -1467,6 +1817,7 @@
     state.settings = data.settings || {};
     state.notices = sortNotices(Array.isArray(data.notices) ? data.notices : []);
     state.events = sortEvents(Array.isArray(data.events) ? data.events : []);
+    state.groupEvents = sortEvents(Array.isArray(data.group_events) ? data.group_events : []);
     if (data.serverDate) {
       state.todayStr = data.serverDate;
     } else if (!state.todayStr) {
@@ -1477,6 +1828,12 @@
       const d = parseYmd(state.todayStr) || new Date();
       state.calYear = d.getFullYear();
       state.calMonth = d.getMonth();
+    }
+    if (!state.groupSelectedDate) {
+      state.groupSelectedDate = state.todayStr;
+      const gd = parseYmd(state.todayStr) || new Date();
+      state.groupCalYear = gd.getFullYear();
+      state.groupCalMonth = gd.getMonth();
     }
     renderAll();
   }
@@ -1617,6 +1974,27 @@
     }
   }
 
+  async function deleteGroupEvent(groupEventId) {
+    if (!window.confirm("이 조별 일정을 정말 삭제하시겠습니까?")) return;
+    try {
+      if (state.mode === "local") {
+        await api(`/api/group-events/${groupEventId}`, { method: "DELETE" });
+        await refreshAll();
+        showToast("조별 일정이 삭제되었습니다.");
+      } else {
+        const nextGroupEvents = state.groupEvents.filter(
+          (ev) => Number(ev.id) !== Number(groupEventId)
+        );
+        const payload = buildCurrentSiteDataPayload({ group_events: nextGroupEvents });
+        await ghCommitSiteData(payload, `Delete group event #${groupEventId}`);
+        applyLoadedState(payload);
+        showToast("조별 일정이 삭제되어 GitHub에 반영되었습니다.");
+      }
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
   function downloadBackupJson() {
     if (state.mode === "local") {
       window.location.href = "/api/export";
@@ -1727,6 +2105,41 @@
       renderFileUploadPreview("eventDraftFiles", "eventFilePreview", "eventFileStatus");
     });
 
+    // Group Event Image & File Uploaders
+    $("btnGroupEventPickImages").addEventListener("click", () => $("groupEventImageInput").click());
+    $("groupEventImageInput").addEventListener("change", async (e) => {
+      await uploadSelectedImages(
+        e.target.files,
+        "groupEventDraftImages",
+        "groupEventImagePreview",
+        "groupEventImageStatus"
+      );
+      e.target.value = "";
+    });
+    $("groupEventImagePreview").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-upload]");
+      if (!btn) return;
+      state.groupEventDraftImages.splice(Number(btn.dataset.removeUpload), 1);
+      renderUploadPreview("groupEventDraftImages", "groupEventImagePreview", "groupEventImageStatus");
+    });
+
+    $("btnGroupEventPickFiles").addEventListener("click", () => $("groupEventFileInput").click());
+    $("groupEventFileInput").addEventListener("change", async (e) => {
+      await uploadSelectedAttachments(
+        e.target.files,
+        "groupEventDraftFiles",
+        "groupEventFilePreview",
+        "groupEventFileStatus"
+      );
+      e.target.value = "";
+    });
+    $("groupEventFilePreview").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-file]");
+      if (!btn) return;
+      state.groupEventDraftFiles.splice(Number(btn.dataset.removeFile), 1);
+      renderFileUploadPreview("groupEventDraftFiles", "groupEventFilePreview", "groupEventFileStatus");
+    });
+
     // Gallery & Lightbox
     $("detailNoticeGallery").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-detail-img-idx]");
@@ -1796,6 +2209,7 @@
     if ($("btnMobileNewNotice")) {
       $("btnMobileNewNotice").addEventListener("click", () => openNoticeEditor());
       $("btnMobileNewEvent").addEventListener("click", () => openEventEditor());
+      $("btnMobileNewGroupEvent").addEventListener("click", () => openGroupEventEditor());
       $("btnMobileSettings").addEventListener("click", () => openSettingsModal("general"));
       $("btnMobileLogout").addEventListener("click", doLogout);
     }
@@ -1844,7 +2258,9 @@
       });
 
     if ("IntersectionObserver" in window && mobileNavLinks.length > 0) {
-      const sections = ["notices", "schedule", "links"].map((id) => $(id)).filter(Boolean);
+      const sections = ["notices", "schedule", "group-schedule", "links"]
+        .map((id) => $(id))
+        .filter(Boolean);
       const observer = new IntersectionObserver(
         (entries) => {
           if (Date.now() < scrollSpyLockedUntil) return;
@@ -1913,6 +2329,13 @@
     $("btnQuickNewEvent").addEventListener("click", () => openEventEditor());
     $("btnSectionNewEvent").addEventListener("click", () => openEventEditor());
     $("btnAddEventOnDay").addEventListener("click", () => openEventEditor(null, state.selectedDate));
+    $("btnQuickNewGroupEvent").addEventListener("click", () => openGroupEventEditor());
+    $("btnSectionNewGroupEvent").addEventListener("click", () => openGroupEventEditor());
+    $("btnAddGroupEventOnDay").addEventListener("click", () =>
+      openGroupEventEditor(null, state.groupSelectedDate)
+    );
+    $("btnGroupSelectAll").addEventListener("click", () => setGroupPickerChecked(GROUP_NUMBERS));
+    $("btnGroupSelectNone").addEventListener("click", () => setGroupPickerChecked([]));
 
     // Notice search & filters
     $("noticeSearch").addEventListener("input", (e) => {
@@ -2253,6 +2676,225 @@
       }
     });
 
+    // ==================== GROUP SCHEDULE LISTENERS ====================
+
+    $("groupSelectorTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-group]");
+      if (!btn) return;
+      const g = Number(btn.dataset.selectGroup);
+      if (!GROUP_NUMBERS.includes(g)) return;
+      state.selectedGroup = g;
+      saveStoredMyGroup(g);
+      renderGroupScheduleAll();
+    });
+
+    $("chkShowCommonInGroup").addEventListener("change", (e) => {
+      state.showCommonInGroup = !!e.target.checked;
+      renderGroupCalendar();
+      renderGroupSelectedDayEvents();
+      renderGroupUpcomingEvents();
+    });
+
+    $("groupEventFilterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-group-event-cat]");
+      if (!btn) return;
+      state.groupEventCategory = btn.dataset.groupEventCat;
+      renderGroupEventFilters();
+      renderGroupCalendar();
+      renderGroupSelectedDayEvents();
+      renderGroupUpcomingEvents();
+    });
+
+    $("btnGroupPrevMonth").addEventListener("click", () => {
+      state.groupCalMonth -= 1;
+      if (state.groupCalMonth < 0) {
+        state.groupCalMonth = 11;
+        state.groupCalYear -= 1;
+      }
+      renderGroupCalendar();
+    });
+
+    $("btnGroupNextMonth").addEventListener("click", () => {
+      state.groupCalMonth += 1;
+      if (state.groupCalMonth > 11) {
+        state.groupCalMonth = 0;
+        state.groupCalYear += 1;
+      }
+      renderGroupCalendar();
+    });
+
+    $("btnGroupToday").addEventListener("click", () => {
+      const d = parseYmd(state.todayStr) || new Date();
+      state.groupCalYear = d.getFullYear();
+      state.groupCalMonth = d.getMonth();
+      state.groupSelectedDate = state.todayStr;
+      renderGroupCalendar();
+      renderGroupSelectedDayEvents();
+    });
+
+    $("groupCalendarGrid").addEventListener("click", (e) => {
+      const cell = e.target.closest("[data-group-select-date]");
+      if (!cell) return;
+      state.groupSelectedDate = cell.dataset.groupSelectDate;
+      const clickedDate = parseYmd(state.groupSelectedDate);
+      if (clickedDate) {
+        state.groupCalYear = clickedDate.getFullYear();
+        state.groupCalMonth = clickedDate.getMonth();
+      }
+      renderGroupCalendar();
+      renderGroupSelectedDayEvents();
+      if (window.innerWidth <= 720) {
+        const card = $("groupSelectedDayCard");
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          if (rect.top > window.innerHeight - 160) {
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+      }
+    });
+
+    $("groupEventStartDateInput").addEventListener("change", () => {
+      const start = $("groupEventStartDateInput").value;
+      const end = $("groupEventEndDateInput").value;
+      if (!end || end < start) {
+        $("groupEventEndDateInput").value = start;
+      }
+    });
+
+    const handleGroupEventAction = (e) => {
+      const imgBtn = e.target.closest("[data-open-group-event-img]");
+      if (imgBtn) {
+        const isCommon = imgBtn.dataset.isCommon === "1";
+        const sourceList = isCommon ? state.events : state.groupEvents;
+        const target = sourceList.find(
+          (ev) => Number(ev.id) === Number(imgBtn.dataset.openGroupEventImg)
+        );
+        if (target && Array.isArray(target.images)) {
+          openLightbox(target.images, Number(imgBtn.dataset.imgIndex || 0));
+        }
+        return;
+      }
+      const editBtn = e.target.closest("[data-edit-group-event]");
+      if (editBtn) {
+        const target = state.groupEvents.find(
+          (ev) => Number(ev.id) === Number(editBtn.dataset.editGroupEvent)
+        );
+        if (target) openGroupEventEditor(target);
+        return;
+      }
+      const delBtn = e.target.closest("[data-delete-group-event]");
+      if (delBtn) {
+        deleteGroupEvent(Number(delBtn.dataset.deleteGroupEvent));
+      }
+    };
+    $("groupSelectedDayEvents").addEventListener("click", handleGroupEventAction);
+    $("groupUpcomingList").addEventListener("click", handleGroupEventAction);
+
+    // Group Event Editor Submit
+    $("groupEventEditorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("groupEventEditorError");
+      errEl.classList.add("hidden");
+      const saveBtn = $("btnSaveGroupEvent");
+      saveBtn.disabled = true;
+
+      const id = $("editGroupEventId").value;
+      const groups = getGroupPickerChecked();
+      const start = $("groupEventStartDateInput").value;
+      const end = $("groupEventEndDateInput").value || start;
+      const payload = {
+        groups,
+        title: $("groupEventTitleInput").value.trim(),
+        category: $("groupEventCategoryInput").value,
+        start_date: start,
+        end_date: end,
+        time_text: $("groupEventTimeInput").value.trim(),
+        location: $("groupEventLocationInput").value.trim(),
+        description: $("groupEventDescInput").value.trim(),
+        images: state.groupEventDraftImages,
+        files: state.groupEventDraftFiles,
+      };
+
+      try {
+        if (groups.length === 0) throw new Error("적용할 조(1~8조)를 최소 1개 이상 선택해 주세요.");
+        if (!payload.title) throw new Error("일정 제목을 입력해 주세요.");
+        if (!start) throw new Error("시작일을 선택해 주세요.");
+        if (end < start) throw new Error("종료일은 시작일보다 빠를 수 없습니다.");
+
+        if (!groups.includes(state.selectedGroup)) {
+          state.selectedGroup = groups[0];
+          saveStoredMyGroup(state.selectedGroup);
+        }
+
+        if (state.mode === "local") {
+          if (id) {
+            await api(`/api/group-events/${id}`, {
+              method: "PUT",
+              body: JSON.stringify(payload),
+            });
+            showToast("조별 일정이 수정되었습니다.");
+          } else {
+            await api("/api/group-events", {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            showToast("새 조별 일정이 추가되었습니다.");
+          }
+          state.groupSelectedDate = start;
+          const sd = parseYmd(start);
+          if (sd) {
+            state.groupCalYear = sd.getFullYear();
+            state.groupCalMonth = sd.getMonth();
+          }
+          closeModal("groupEventEditorModal");
+          await refreshAll();
+        } else {
+          const nowStr = nowKstIso();
+          let nextGroupEvents;
+          if (id) {
+            const gid = Number(id);
+            nextGroupEvents = state.groupEvents.map((ev) =>
+              Number(ev.id) === gid
+                ? { ...ev, ...payload, id: gid, updated_at: nowStr }
+                : ev
+            );
+          } else {
+            const newEv = {
+              id: nextId(state.groupEvents),
+              ...payload,
+              created_at: nowStr,
+              updated_at: nowStr,
+            };
+            nextGroupEvents = [...state.groupEvents, newEv];
+          }
+          const nextData = buildCurrentSiteDataPayload({ group_events: nextGroupEvents });
+          await ghCommitSiteData(
+            nextData,
+            id ? `Update group event #${id}` : `Add group event (${formatGroupsLabel(groups)}): ${payload.title}`
+          );
+          state.groupSelectedDate = start;
+          const sd = parseYmd(start);
+          if (sd) {
+            state.groupCalYear = sd.getFullYear();
+            state.groupCalMonth = sd.getMonth();
+          }
+          closeModal("groupEventEditorModal");
+          applyLoadedState(nextData);
+          showToast(
+            id
+              ? "조별 일정이 GitHub에 저장되었습니다. (약 30초~1분 내 반영)"
+              : "새 조별 일정이 GitHub에 등록되었습니다. (약 30초~1분 내 반영)"
+          );
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
     // Settings Modal Tabs & Forms
     document.querySelectorAll(".settings-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchSettingsTab(btn.dataset.settingsTab));
@@ -2354,6 +2996,7 @@
   // ==================== INIT ====================
 
   async function init() {
+    state.selectedGroup = loadStoredMyGroup();
     bindEvents();
     try {
       await detectAndBootstrap();

@@ -43,6 +43,7 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#notices" class="nav-link">공지사항</a>
         <a href="#schedule" class="nav-link">학과 일정</a>
+        <a href="#group-schedule" class="nav-link">조별 일정</a>
         <a href="#links" class="nav-link">바로가기</a>
       </nav>
 
@@ -53,7 +54,8 @@
             관리자 모드
           </span>
           <button type="button" class="btn btn-primary btn-sm" id="btnQuickNewNotice">+ 공지</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnQuickNewEvent">+ 일정</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnQuickNewEvent">+ 학과일정</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnQuickNewGroupEvent">+ 조별일정</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnOpenSettings" title="사이트 설정">설정</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnLogout">로그아웃</button>
         </div>
@@ -155,6 +157,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">학과 · 학년 일정</h2>
+            <p class="section-subtitle">본과 4학년 전체(56명) 공통 일정입니다.</p>
           </div>
           <div class="section-controls">
             <div class="filter-tabs compact" id="eventFilterTabs" role="tablist" aria-label="일정 카테고리 필터"></div>
@@ -231,8 +234,100 @@
       </div>
     </section>
 
+    <!-- Group Schedule Section (1~8조 로테이션) -->
+    <section class="section" id="group-schedule">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">조별 일정 <span class="group-title-badge" id="activeGroupTitleBadge">1조</span></h2>
+            <p class="section-subtitle">1조~8조 로테이션 및 조별 실습 일정입니다. 본인의 조를 선택하면 자동으로 기억됩니다.</p>
+          </div>
+          <div class="section-controls">
+            <button type="button" class="btn btn-primary hidden" id="btnSectionNewGroupEvent">
+              + 조별 일정 추가
+            </button>
+          </div>
+        </div>
+
+        <div class="group-selector-bar">
+          <div class="group-tabs" id="groupSelectorTabs" role="tablist" aria-label="조 선택 (1조~8조)"></div>
+          <label class="group-overlay-toggle">
+            <input type="checkbox" id="chkShowCommonInGroup" />
+            <span>학과 공통 일정 함께 보기</span>
+          </label>
+        </div>
+
+        <div class="filter-tabs compact group-cat-tabs" id="groupEventFilterTabs" role="tablist" aria-label="조별 일정 카테고리 필터"></div>
+
+        <div class="schedule-layout">
+          <!-- Group Calendar Card -->
+          <div class="card calendar-card">
+            <div class="calendar-toolbar">
+              <div class="calendar-nav">
+                <button type="button" class="icon-btn" id="btnGroupPrevMonth" aria-label="이전 달">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <h3 class="calendar-month-label" id="groupCalendarMonthLabel">2026년 12월</h3>
+                <button type="button" class="icon-btn" id="btnGroupNextMonth" aria-label="다음 달">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnGroupToday">오늘</button>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span class="sun">일</span>
+              <span>월</span>
+              <span>화</span>
+              <span>수</span>
+              <span>목</span>
+              <span>금</span>
+              <span class="sat">토</span>
+            </div>
+            <div class="calendar-grid" id="groupCalendarGrid"></div>
+            <div class="calendar-legend" aria-label="조별 일정 분류 색상 안내">
+              <span class="legend-item"><i class="dot cat-dot-임상실습"></i>임상실습</span>
+              <span class="legend-item"><i class="dot cat-dot-외부실습"></i>외부실습</span>
+              <span class="legend-item"><i class="dot cat-dot-시험\/평가"></i>시험/평가</span>
+              <span class="legend-item"><i class="dot cat-dot-세미나\/기타"></i>세미나/기타</span>
+            </div>
+          </div>
+
+          <!-- Group Right Sidebar -->
+          <div class="schedule-sidebar">
+            <div class="card selected-day-card" id="groupSelectedDayCard">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker" id="groupSelectedKicker">1조 선택한 날짜 일정</span>
+                  <h3 class="panel-title" id="groupSelectedDateHeading">2026년 12월 13일 (일)</h3>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs hidden" id="btnAddGroupEventOnDay">
+                  + 이 날짜에 추가
+                </button>
+              </div>
+              <div class="day-event-list" id="groupSelectedDayEvents"></div>
+            </div>
+
+            <div class="card upcoming-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title" id="groupUpcomingHeading">1조 다가오는 일정</h3>
+                </div>
+                <span class="muted-count" id="groupUpcomingCountLabel">0건</span>
+              </div>
+              <div class="upcoming-list" id="groupUpcomingList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Quick Links & Representative Info -->
-    <section class="section" id="links">
+    <section class="section section-tinted" id="links">
       <div class="container">
         <div class="section-header">
           <div>
@@ -584,6 +679,123 @@
     </div>
   </div>
 
+  <!-- Group Event Editor Modal -->
+  <div class="modal-backdrop hidden" id="groupEventEditorModal" role="dialog" aria-modal="true" aria-labelledby="groupEventEditorTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3 id="groupEventEditorTitle">새 조별 일정 추가</h3>
+        <button type="button" class="icon-btn" data-close-modal="groupEventEditorModal" aria-label="닫기">✕</button>
+      </div>
+      <form id="groupEventEditorForm">
+        <input type="hidden" id="editGroupEventId" />
+        <div class="modal-body">
+          <div class="form-group">
+            <div class="group-picker-label-row">
+              <label>적용 조 선택 * (복수 선택 가능)</label>
+              <div class="group-picker-quick-actions">
+                <button type="button" class="btn btn-ghost btn-xs" id="btnGroupSelectAll">전체 선택</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btnGroupSelectNone">선택 해제</button>
+              </div>
+            </div>
+            <div class="group-picker-grid" id="groupPickerGrid">
+              <label class="group-check-pill"><input type="checkbox" value="1" /><span>1조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="2" /><span>2조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="3" /><span>3조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="4" /><span>4조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="5" /><span>5조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="6" /><span>6조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="7" /><span>7조</span></label>
+              <label class="group-check-pill"><input type="checkbox" value="8" /><span>8조</span></label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="groupEventTitleInput">일정 / 로테이션명 *</label>
+              <input type="text" id="groupEventTitleInput" required maxlength="120" placeholder="예: 소동물내과 임상로테이션" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="groupEventCategoryInput">분류 *</label>
+              <select id="groupEventCategoryInput" required>
+                <option value="임상실습">임상실습</option>
+                <option value="외부실습">외부실습</option>
+                <option value="시험/평가">시험/평가</option>
+                <option value="세미나/기타">세미나/기타</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="groupEventStartDateInput">시작일 *</label>
+              <input type="date" id="groupEventStartDateInput" required />
+            </div>
+            <div class="form-group flex-1">
+              <label for="groupEventEndDateInput">종료일</label>
+              <input type="date" id="groupEventEndDateInput" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="groupEventTimeInput">시간 (선택)</label>
+              <input type="text" id="groupEventTimeInput" maxlength="60" placeholder="예: 08:45 - 17:30" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="groupEventLocationInput">장소 / 과 (선택)</label>
+              <input type="text" id="groupEventLocationInput" maxlength="120" placeholder="예: 부속동물병원 2층 내과" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="groupEventDescInput">상세 메모 (선택)</label>
+            <textarea id="groupEventDescInput" rows="4" placeholder="준비물, 담당 교수님, 유의사항 등을 입력해 주세요."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="groupEventImageInput">사진 첨부 (선택 · 최대 6장)</label>
+            <div class="image-uploader">
+              <input type="file" id="groupEventImageInput" accept="image/*" multiple class="hidden-file-input" />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnGroupEventPickImages">
+                  📷 사진 선택
+                </button>
+                <span class="upload-status" id="groupEventImageStatus">실습 시간표·약도 등 여러 장 가능</span>
+              </div>
+              <div class="upload-preview-grid" id="groupEventImagePreview"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="groupEventFileInput">다운로드 파일 첨부 (선택 · 최대 10개)</label>
+            <div class="image-uploader file-uploader">
+              <input
+                type="file"
+                id="groupEventFileInput"
+                accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.md,.zip,.pages,.numbers,.key,image/*"
+                multiple
+                class="hidden-file-input"
+              />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnGroupEventPickFiles">
+                  📎 파일 선택
+                </button>
+                <span class="upload-status" id="groupEventFileStatus">조별 실습 안내문·양식 · 개당 최대 20MB</span>
+              </div>
+              <div class="upload-file-list" id="groupEventFilePreview"></div>
+            </div>
+          </div>
+
+          <p class="form-error hidden" id="groupEventEditorError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="groupEventEditorModal">취소</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveGroupEvent">조별 일정 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Site & Admin Settings Modal -->
   <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal modal-lg">
@@ -702,8 +914,9 @@
 
   <!-- Mobile Admin Quick Bar (visible on mobile when admin is logged in) -->
   <div class="mobile-admin-bar hidden" id="mobileAdminBar" aria-label="모바일 과대 관리자 빠른 메뉴">
-    <button type="button" class="btn btn-primary btn-sm" id="btnMobileNewNotice">+ 공지 작성</button>
-    <button type="button" class="btn btn-outline btn-sm" id="btnMobileNewEvent">+ 일정 추가</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btnMobileNewNotice">+ 공지</button>
+    <button type="button" class="btn btn-outline btn-sm" id="btnMobileNewEvent">+ 학과</button>
+    <button type="button" class="btn btn-outline btn-sm" id="btnMobileNewGroupEvent">+ 조별</button>
     <button type="button" class="btn btn-ghost btn-sm" id="btnMobileSettings">설정</button>
     <button type="button" class="btn btn-ghost btn-sm" id="btnMobileLogout">로그아웃</button>
   </div>
@@ -726,7 +939,16 @@
         <line x1="8" y1="2" x2="8" y2="6"></line>
         <line x1="3" y1="10" x2="21" y2="10"></line>
       </svg>
-      <span>일정</span>
+      <span>학과일정</span>
+    </a>
+    <a href="#group-schedule" class="mobile-nav-item" data-nav-target="group-schedule">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>조별일정</span>
     </a>
     <a href="#links" class="mobile-nav-item" data-nav-target="links">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
