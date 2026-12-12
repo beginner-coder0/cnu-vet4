@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:28:29",
+  "updated_at": "2026-12-13 01:28:33",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -71,20 +71,6 @@
     }
   ],
   "events": [
-    {
-      "id": 6,
-      "title": "제71회 수의사 국가시험",
-      "category": "시험/국시",
-      "start_date": "2027-01-15",
-      "end_date": "2027-01-15",
-      "time_text": "09:00 - 16:30",
-      "location": "지정 고사장",
-      "description": "신분증, 응시표, 컴퓨터용 사인펜을 반드시 지참하세요.",
-      "images": [],
-      "files": [],
-      "created_at": "2026-12-12 20:49:52",
-      "updated_at": "2026-12-12 20:49:52"
-    },
     {
       "id": 7,
       "title": "2026학년도 전기 학위수여식 (졸업식)",
