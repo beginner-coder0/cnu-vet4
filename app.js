@@ -45,6 +45,7 @@
   const state = {
     mode: "local", // "local" (Python server) | "github" (GitHub Pages static + GitHub API)
     ghConfig: null, // { owner, repo, branch, token }
+    ghSiteDataSha: "",
     localPreviewUrls: new Map(),
     settings: {},
     notices: [],
@@ -344,6 +345,7 @@
 
   async function ghApi(endpoint, cfg, options = {}) {
     const res = await fetch(`https://api.github.com${endpoint}`, {
+      cache: "no-store",
       ...options,
       headers: {
         Accept: "application/vnd.github+json",
@@ -387,10 +389,13 @@
   async function ghFetchSiteDataFromApi(cfg) {
     const branch = cfg.branch || "main";
     const data = await ghApi(
-      `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/site-data.json?ref=${encodeURIComponent(branch)}`,
+      `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/site-data.json?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`,
       cfg
     );
     const decoded = base64ToUtf8(data.content || "");
+    if (data.sha) {
+      state.ghSiteDataSha = data.sha;
+    }
     return {
       payload: JSON.parse(decoded),
       sha: data.sha || "",
@@ -404,26 +409,52 @@
     }
     const branch = cfg.branch || "main";
     const endpoint = `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/site-data.json`;
+    const encodedContent = utf8ToBase64(JSON.stringify(nextPayload, null, 2) + "\n");
 
-    let sha = "";
-    try {
-      const existing = await ghApi(`${endpoint}?ref=${encodeURIComponent(branch)}`, cfg);
-      sha = existing.sha || "";
-    } catch (err) {
-      if (err.status !== 404) throw err;
-    }
-
-    const body = {
-      message,
-      content: utf8ToBase64(JSON.stringify(nextPayload, null, 2) + "\n"),
-      branch,
+    const fetchFreshSha = async () => {
+      try {
+        const existing = await ghApi(
+          `${endpoint}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`,
+          cfg
+        );
+        return existing.sha || "";
+      } catch (err) {
+        if (err.status === 404) return "";
+        throw err;
+      }
     };
-    if (sha) body.sha = sha;
 
-    await ghApi(endpoint, cfg, {
-      method: "PUT",
-      body: JSON.stringify(body),
-    });
+    const putWithSha = async (sha) => {
+      const body = {
+        message,
+        content: encodedContent,
+        branch,
+      };
+      if (sha) body.sha = sha;
+      const res = await ghApi(endpoint, cfg, {
+        method: "PUT",
+        body: JSON.stringify(body),
+      });
+      if (res && res.content && res.content.sha) {
+        state.ghSiteDataSha = res.content.sha;
+      }
+      return res;
+    };
+
+    let sha = state.ghSiteDataSha || (await fetchFreshSha());
+    try {
+      await putWithSha(sha);
+    } catch (err) {
+      if (err.status === 409) {
+        const match = /does not match ([0-9a-f]{40})/i.exec(err.message || "");
+        const freshSha = (match && match[1]) || (await fetchFreshSha());
+        if (freshSha && freshSha !== sha) {
+          await putWithSha(freshSha);
+          return;
+        }
+      }
+      throw err;
+    }
   }
 
   async function ghUploadFileContent(filename, base64Content, origName) {
@@ -1746,6 +1777,7 @@
           await api("/api/auth/logout", { method: "POST" });
         } else {
           state.ghConfig = null;
+          state.ghSiteDataSha = "";
           saveStoredGhConfig(null);
         }
         state.isAdmin = false;
@@ -2230,6 +2262,8 @@
 
     $("settingsGeneralForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       const updatedFields = {
         site_title: $("setSiteTitle").value.trim(),
         term_label: $("setTermLabel").value.trim(),
@@ -2257,11 +2291,15 @@
         }
       } catch (err) {
         showToast(err.message, "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
     $("settingsLinksForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       const rows = Array.from(document.querySelectorAll("#linksEditorList .link-editor-row"));
       const quick_links = rows
         .map((row) => ({
@@ -2287,6 +2325,8 @@
         }
       } catch (err) {
         showToast(err.message, "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
