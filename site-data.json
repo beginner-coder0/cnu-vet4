@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:28:24",
+  "updated_at": "2026-12-13 01:28:29",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -71,20 +71,6 @@
     }
   ],
   "events": [
-    {
-      "id": 5,
-      "title": "수의사 국가시험 응시표 출력 시작",
-      "category": "시험/국시",
-      "start_date": "2027-01-04",
-      "end_date": "2027-01-04",
-      "time_text": "09:00 ~",
-      "location": "온라인 (농림축산검역본부)",
-      "description": "응시표 출력 후 고사장 위치와 좌석 번호를 확인하세요.",
-      "images": [],
-      "files": [],
-      "created_at": "2026-12-12 20:49:52",
-      "updated_at": "2026-12-12 20:49:52"
-    },
     {
       "id": 6,
       "title": "제71회 수의사 국가시험",
