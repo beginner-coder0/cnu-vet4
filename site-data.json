@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:24:51",
+  "updated_at": "2026-12-13 01:28:11",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -71,20 +71,6 @@
     }
   ],
   "events": [
-    {
-      "id": 1,
-      "title": "2학기 기말고사 및 임상평가 기간",
-      "category": "시험/국시",
-      "start_date": "2026-12-14",
-      "end_date": "2026-12-18",
-      "time_text": "09:00 - 17:00",
-      "location": "수의과대학 강의실 및 동물병원",
-      "description": "본과 4학년 2학기 최종 시험 및 임상실습 평가 주간입니다.",
-      "images": [],
-      "files": [],
-      "created_at": "2026-12-12 20:49:52",
-      "updated_at": "2026-12-12 20:49:52"
-    },
     {
       "id": 2,
       "title": "본과 4학년 종강총회 & 국시 출정식",
