@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:52:49",
+  "updated_at": "2026-12-13 01:55:57",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -55,6 +55,21 @@
       "updated_at": "2026-12-12 21:10:34"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": 1,
+      "title": "외과 기말고사",
+      "category": "시험/과제",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14",
+      "time_text": "11:00",
+      "location": "",
+      "description": "",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-13 01:55:57",
+      "updated_at": "2026-12-13 01:55:57"
+    }
+  ],
   "group_events": []
 }
