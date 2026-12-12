@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:56:24",
+  "updated_at": "2026-12-13 01:56:36",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -97,6 +97,20 @@
       "files": [],
       "created_at": "2026-12-13 01:56:24",
       "updated_at": "2026-12-13 01:56:24"
+    },
+    {
+      "id": 4,
+      "title": "종강파티",
+      "category": "시험/과제",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-17",
+      "time_text": "19:00",
+      "location": "",
+      "description": "",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-13 01:56:36",
+      "updated_at": "2026-12-13 01:56:36"
     }
   ],
   "group_events": []
