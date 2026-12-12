@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:56:55",
+  "updated_at": "2026-12-13 01:57:46",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -127,5 +127,23 @@
       "updated_at": "2026-12-13 01:56:55"
     }
   ],
-  "group_events": []
+  "group_events": [
+    {
+      "id": 1,
+      "groups": [
+        4
+      ],
+      "title": "내과 로테이션",
+      "category": "임상실습",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18",
+      "time_text": "",
+      "location": "",
+      "description": "",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-13 01:57:46",
+      "updated_at": "2026-12-13 01:57:46"
+    }
+  ]
 }
