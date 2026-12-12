@@ -1,0 +1,188 @@
+{
+  "updated_at": "2026-12-13 00:57:45",
+  "settings": {
+    "site_title": "본과 4학년 1학기",
+    "site_subtitle": "CNU College of Veterinary Medicine",
+    "term_label": "2027학년도 1학기",
+    "rep_name": "서정우",
+    "rep_contact": "웹사이트 문의 혹은 과대 개인톡으로 편하게 연락주세요",
+    "location_info": "충남대학교 수의과대학 본관 · 부속동물병원",
+    "dday_title": "제72회 수의사 국가시험",
+    "dday_date": "2028-01-15",
+    "dday_note": "22학번 전원 합격을 응원합니다!",
+    "quick_links": [
+      {
+        "title": "충남대학교 포털",
+        "desc": "학사행정 · 성적 · 졸업사정 조회",
+        "url": "https://portal.cnu.ac.kr"
+      },
+      {
+        "title": "충남대 수의과대학",
+        "desc": "대학 공지사항 및 학사 안내",
+        "url": "https://vet.cnu.ac.kr"
+      },
+      {
+        "title": "충남대 부속동물병원",
+        "desc": "임상실습 및 진료부 안내",
+        "url": "https://cnuah.cnu.ac.kr"
+      },
+      {
+        "title": "농림축산검역본부 (국시)",
+        "desc": "수의사 국가시험 공고 및 응시표",
+        "url": "https://www.qia.go.kr"
+      }
+    ]
+  },
+  "notices": [
+    {
+      "id": 6,
+      "title": "테스트",
+      "category": "필독",
+      "content": "안녕",
+      "author": "서정우",
+      "is_pinned": false,
+      "link_url": "",
+      "link_label": "",
+      "images": [
+        {
+          "url": "uploads/423e8e21b9d05d129ba54903507f6c05.png",
+          "name": "스크린샷 2026-11-03 오전 11.09.09.png"
+        }
+      ],
+      "files": [],
+      "views": 7,
+      "created_at": "2026-12-12 21:10:34",
+      "updated_at": "2026-12-12 21:10:34"
+    },
+    {
+      "id": 4,
+      "title": "본과 4학년 종강총회 및 국시 응원 모임 참석 수요조사",
+      "category": "행사/모임",
+      "content": "한 학기 동안 임상실습과 수업 모두 고생 많으셨습니다!\n\n기말고사가 끝나는 12월 18일(금) 저녁, 본과 4학년 종강총회 겸 국시 출정식을 진행할 예정입니다.\n- 일시: 2026년 12월 18일(금) 18:30\n- 장소: 궁동 인근 (인원 확정 후 단톡방 공지)\n- 회비: 학년비 지원 예정 (추후 정산 투명 공개)\n\n참석 여부를 12월 15일(화)까지 단톡방 투표로 알려주세요!",
+      "author": "본과 4학년 과대",
+      "is_pinned": false,
+      "link_url": "",
+      "link_label": "",
+      "images": [],
+      "files": [],
+      "views": 13,
+      "created_at": "2026-12-06 18:40:00",
+      "updated_at": "2026-12-06 18:40:00"
+    },
+    {
+      "id": 5,
+      "title": "동계방학 수의대 정독실 좌석 배정 및 이용 수칙 안내",
+      "category": "필독",
+      "content": "국가고시 대비 동계방학 정독실 좌석 배정이 완료되었습니다.\n\n- 이용 기간: 2026년 12월 19일 ~ 2027년 1월 15일\n- 사물함 정리 및 냉난방기 사용 후 전원 확인 부탁드립니다.\n- 빈 좌석 추가 신청은 과대에게 개별 연락 주세요.",
+      "author": "본과 4학년 과대",
+      "is_pinned": false,
+      "link_url": "",
+      "link_label": "",
+      "images": [],
+      "files": [],
+      "views": 13,
+      "created_at": "2026-12-04 09:15:00",
+      "updated_at": "2026-12-04 09:15:00"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "2학기 기말고사 및 임상평가 기간",
+      "category": "시험/국시",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18",
+      "time_text": "09:00 - 17:00",
+      "location": "수의과대학 강의실 및 동물병원",
+      "description": "본과 4학년 2학기 최종 시험 및 임상실습 평가 주간입니다.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 2,
+      "title": "본과 4학년 종강총회 & 국시 출정식",
+      "category": "행사/모임",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18",
+      "time_text": "18:30 - 21:30",
+      "location": "궁동 인근 (추후 공지)",
+      "description": "기말고사 종료 기념 종강총회 및 국시 응원 모임입니다.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 3,
+      "title": "졸업논문 최종본 및 서류 제출 마감",
+      "category": "학사/졸업",
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-24",
+      "time_text": "17:00 마감",
+      "location": "수의과대학 행정실",
+      "description": "졸업논문 최종본과 지도교수 확인서를 기한 내에 제출해 주세요.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 4,
+      "title": "동계 부속동물병원 임상로테이션",
+      "category": "임상실습",
+      "start_date": "2026-12-28",
+      "end_date": "2027-01-08",
+      "time_text": "09:00 - 18:00",
+      "location": "충남대 부속동물병원",
+      "description": "동계 보충 및 심화 임상실습 로테이션 기간입니다.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 5,
+      "title": "수의사 국가시험 응시표 출력 시작",
+      "category": "시험/국시",
+      "start_date": "2027-01-04",
+      "end_date": "2027-01-04",
+      "time_text": "09:00 ~",
+      "location": "온라인 (농림축산검역본부)",
+      "description": "응시표 출력 후 고사장 위치와 좌석 번호를 확인하세요.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 6,
+      "title": "제71회 수의사 국가시험",
+      "category": "시험/국시",
+      "start_date": "2027-01-15",
+      "end_date": "2027-01-15",
+      "time_text": "09:00 - 16:30",
+      "location": "지정 고사장",
+      "description": "신분증, 응시표, 컴퓨터용 사인펜을 반드시 지참하세요.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    },
+    {
+      "id": 7,
+      "title": "2026학년도 전기 학위수여식 (졸업식)",
+      "category": "학사/졸업",
+      "start_date": "2027-02-25",
+      "end_date": "2027-02-25",
+      "time_text": "10:30 - 12:00",
+      "location": "충남대학교 정심화국제문화회관",
+      "description": "수의학사 학위수여식 및 본과 4학년 단체 기념사진 촬영 예정입니다.",
+      "images": [],
+      "files": [],
+      "created_at": "2026-12-12 20:49:52",
+      "updated_at": "2026-12-12 20:49:52"
+    }
+  ]
+}

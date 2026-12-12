@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0052A4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230052A4'/%3E%3Cpath d='M18 7.5L27 11.2V18.3C27 23.6 23.2 27.6 18 29.2C12.8 27.6 9 23.6 9 18.3V11.2L18 7.5Z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M18 13.5V22.5M13.5 18H22.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>충남대학교 수의과대학 본과 4학년</title>
+  <meta name="description" content="충남대학교 수의과대학 본과 4학년 공지사항 및 학과 일정 포털" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#cnuGrad)" />
+            <path d="M18 7.5L27 11.2V18.3C27 23.6 23.2 27.6 18 29.2C12.8 27.6 9 23.6 9 18.3V11.2L18 7.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18 13.5V22.5M13.5 18H22.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="cnuGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0052A4"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="navTitle">충남대학교 수의과대학 본과 4학년</strong>
+          <small id="navTerm">2026학년도 2학기</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#notices" class="nav-link">공지사항</a>
+        <a href="#schedule" class="nav-link">학과 일정</a>
+        <a href="#links" class="nav-link">바로가기</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="adminToolbar" class="admin-toolbar hidden">
+          <span class="admin-badge">
+            <span class="status-dot"></span>
+            관리자 모드
+          </span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnQuickNewNotice">+ 공지</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnQuickNewEvent">+ 일정</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnOpenSettings" title="사이트 설정">설정</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnLogout">로그아웃</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-badge" id="heroTermBadge">2026학년도 2학기</span>
+          <span class="kicker-sub" id="heroSubtitle">CNU College of Veterinary Medicine · Senior Year Hub</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">충남대학교 수의과대학 본과 4학년</h1>
+
+        <div class="hero-stats">
+          <a href="#notices" class="stat-pill">
+            <span class="stat-label">전체 공지</span>
+            <strong class="stat-value" id="statNoticeCount">0</strong>
+          </a>
+          <a href="#notices" class="stat-pill" id="statPinnedLink">
+            <span class="stat-label">필독·고정</span>
+            <strong class="stat-value" id="statPinnedCount">0</strong>
+          </a>
+          <a href="#schedule" class="stat-pill">
+            <span class="stat-label">예정 일정</span>
+            <strong class="stat-value" id="statUpcomingCount">0</strong>
+          </a>
+        </div>
+      </div>
+
+      <!-- D-Day Card -->
+      <aside class="dday-card" aria-label="주요 D-Day 카운트다운">
+        <div class="dday-card-top">
+          <span class="dday-label">KEY MILESTONE</span>
+          <button type="button" class="dday-edit-btn hidden" id="btnEditDday" title="D-Day 수정">수정</button>
+        </div>
+        <div class="dday-main">
+          <div class="dday-counter" id="ddayCounter">D-0</div>
+          <div class="dday-info">
+            <h2 class="dday-title" id="ddayTitle">제71회 수의사 국가시험</h2>
+            <p class="dday-date" id="ddayDateText">2027.01.15 (금)</p>
+          </div>
+        </div>
+        <p class="dday-note" id="ddayNote">본과 4학년 전원 합격을 응원합니다!</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Pinned Highlight Bar -->
+  <section class="pinned-strip-wrap hidden" id="pinnedStripWrap">
+    <div class="container">
+      <div class="pinned-strip" id="pinnedStrip"></div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Notices Section -->
+    <section class="section" id="notices">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">학년 공지사항</h2>
+          </div>
+          <div class="section-controls">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="noticeSearch"
+                placeholder="공지 제목이나 내용 검색..."
+                aria-label="공지사항 검색"
+              />
+            </div>
+            <button type="button" class="btn btn-primary hidden" id="btnSectionNewNotice">
+              + 새 공지 작성
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="noticeFilterTabs" role="tablist" aria-label="공지 카테고리 필터"></div>
+
+        <div class="notice-list" id="noticeList">
+          <div class="empty-state">공지사항을 불러오는 중입니다...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section section-tinted" id="schedule">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">학과 · 학년 일정</h2>
+          </div>
+          <div class="section-controls">
+            <div class="filter-tabs compact" id="eventFilterTabs" role="tablist" aria-label="일정 카테고리 필터"></div>
+            <button type="button" class="btn btn-primary hidden" id="btnSectionNewEvent">
+              + 일정 추가
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-layout">
+          <!-- Calendar Card -->
+          <div class="card calendar-card">
+            <div class="calendar-toolbar">
+              <div class="calendar-nav">
+                <button type="button" class="icon-btn" id="btnPrevMonth" aria-label="이전 달">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <h3 class="calendar-month-label" id="calendarMonthLabel">2026년 12월</h3>
+                <button type="button" class="icon-btn" id="btnNextMonth" aria-label="다음 달">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnToday">오늘</button>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span class="sun">일</span>
+              <span>월</span>
+              <span>화</span>
+              <span>수</span>
+              <span>목</span>
+              <span>금</span>
+              <span class="sat">토</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-legend" aria-label="일정 분류 색상 안내">
+              <span class="legend-item"><i class="dot cat-dot-임상실습"></i>임상실습</span>
+              <span class="legend-item"><i class="dot cat-dot-시험\/국시"></i>시험/국시</span>
+              <span class="legend-item"><i class="dot cat-dot-학사\/졸업"></i>학사/졸업</span>
+              <span class="legend-item"><i class="dot cat-dot-행사\/모임"></i>행사/모임</span>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Selected Day + Upcoming Events -->
+          <div class="schedule-sidebar">
+            <div class="card selected-day-card" id="selectedDayCard">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">선택한 날짜 일정</span>
+                  <h3 class="panel-title" id="selectedDateHeading">2026년 12월 12일 (토)</h3>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs hidden" id="btnAddEventOnDay">
+                  + 이 날짜에 추가
+                </button>
+              </div>
+              <div class="day-event-list" id="selectedDayEvents"></div>
+            </div>
+
+            <div class="card upcoming-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">다가오는 주요 일정</h3>
+                </div>
+                <span class="muted-count" id="upcomingCountLabel">0건</span>
+              </div>
+              <div class="upcoming-list" id="upcomingList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links & Representative Info -->
+    <section class="section" id="links">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">주요 바로가기 & 학년 안내</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btnEditLinks">
+            안내 · 링크 편집
+          </button>
+        </div>
+
+        <div class="links-grid" id="quickLinksGrid"></div>
+
+        <div class="info-banner">
+          <div class="info-item">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <div>
+              <span class="info-label">학년 대표</span>
+              <strong class="info-value" id="infoRepName">본과 4학년 과대</strong>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="info-label">문의 및 전달</span>
+              <strong class="info-value" id="infoRepContact">학년 단체톡방 또는 과대 개인톡으로 편하게 연락주세요</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerTitle">충남대학교 수의과대학 본과 4학년</strong>
+      </div>
+      <div class="footer-actions">
+        <a href="#top" class="footer-link">맨 위로</a>
+        <button type="button" class="footer-link" id="btnFooterAdmin">관리자</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Notice Detail Modal -->
+  <div class="modal-backdrop hidden" id="noticeDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailNoticeTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div class="detail-badges" id="detailNoticeBadges"></div>
+        <button type="button" class="icon-btn" data-close-modal="noticeDetailModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="detail-title" id="detailNoticeTitle"></h3>
+        <div class="detail-meta" id="detailNoticeMeta"></div>
+        <div class="detail-content" id="detailNoticeContent"></div>
+        <div class="detail-gallery hidden" id="detailNoticeGallery"></div>
+        <div class="detail-files hidden" id="detailNoticeFiles"></div>
+        <div class="detail-attachment hidden" id="detailNoticeAttachment"></div>
+      </div>
+      <div class="modal-footer space-between">
+        <div class="modal-footer-left">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyNotice">내용 복사</button>
+        </div>
+        <div class="modal-footer-right">
+          <div id="detailAdminActions" class="inline-actions hidden">
+            <button type="button" class="btn btn-outline btn-sm" id="btnDetailPin">상단 고정</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnDetailEdit">수정</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btnDetailDelete">삭제</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-close-modal="noticeDetailModal">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">과대 관리자 로그인</h3>
+        <button type="button" class="icon-btn" data-close-modal="loginModal" aria-label="닫기">✕</button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <div id="localLoginFields">
+            <p class="modal-hint">
+              관리자 비밀번호를 입력하면 공지사항·학과 일정 작성 및 수정, 파일 첨부, D-Day 설정을 바로 진행할 수 있습니다.
+            </p>
+            <div class="form-group">
+              <label for="adminPasswordInput">관리자 비밀번호</label>
+              <input
+                type="password"
+                id="adminPasswordInput"
+                autocomplete="current-password"
+                placeholder="비밀번호 입력"
+              />
+            </div>
+          </div>
+
+          <div id="githubLoginFields" class="hidden">
+            <p class="modal-hint">
+              GitHub Pages 호스팅 모드입니다. 저장소 쓰기 권한이 있는 <strong>GitHub Personal Access Token</strong>을 입력하면 웹에서 바로 공지·일정·첨부파일을 올릴 수 있습니다. (토큰은 현재 브라우저에만 저장됩니다.)
+            </p>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="ghOwnerInput">GitHub 아이디 *</label>
+                <input type="text" id="ghOwnerInput" placeholder="예: honggildong" autocomplete="username" />
+              </div>
+              <div class="form-group flex-1">
+                <label for="ghRepoInput">저장소 이름 *</label>
+                <input type="text" id="ghRepoInput" placeholder="예: cnu-vet4" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ghBranchInput">브랜치</label>
+              <input type="text" id="ghBranchInput" value="main" placeholder="main" />
+            </div>
+            <div class="form-group">
+              <label for="ghTokenInput">GitHub 액세스 토큰 (PAT) *</label>
+              <input
+                type="password"
+                id="ghTokenInput"
+                autocomplete="off"
+                placeholder="github_pat_... 또는 ghp_..."
+              />
+            </div>
+          </div>
+          <p class="form-error hidden" id="loginError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="loginModal">취소</button>
+          <button type="submit" class="btn btn-primary" id="btnLoginSubmit">로그인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notice Editor Modal -->
+  <div class="modal-backdrop hidden" id="noticeEditorModal" role="dialog" aria-modal="true" aria-labelledby="noticeEditorTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="noticeEditorTitle">새 공지사항 작성</h3>
+        <button type="button" class="icon-btn" data-close-modal="noticeEditorModal" aria-label="닫기">✕</button>
+      </div>
+      <form id="noticeEditorForm">
+        <input type="hidden" id="editNoticeId" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="noticeTitleInput">제목 *</label>
+              <input type="text" id="noticeTitleInput" required maxlength="160" placeholder="예: [필독] 동계 임상실습 조 편성 안내" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="noticeCategoryInput">카테고리 *</label>
+              <select id="noticeCategoryInput" required>
+                <option value="필독">필독</option>
+                <option value="국가고시">국가고시</option>
+                <option value="임상실습">임상실습</option>
+                <option value="학사/졸업">학사/졸업</option>
+                <option value="행사/모임">행사/모임</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="noticeAuthorInput">작성자</label>
+              <input type="text" id="noticeAuthorInput" maxlength="60" placeholder="본과 4학년 과대" />
+            </div>
+            <div class="form-group flex-1 checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="noticePinnedInput" />
+                <span>상단 필독 공지로 고정</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeContentInput">내용 *</label>
+            <textarea
+              id="noticeContentInput"
+              rows="8"
+              required
+              placeholder="동기들에게 전달할 공지 내용을 자세히 작성해 주세요."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeImageInput">사진 첨부 (선택 · 최대 6장)</label>
+            <div class="image-uploader">
+              <input type="file" id="noticeImageInput" accept="image/*" multiple class="hidden-file-input" />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnNoticePickImages">
+                  📷 사진 선택
+                </button>
+                <span class="upload-status" id="noticeImageStatus">JPG, PNG, GIF, WEBP · 여러 장 선택 가능</span>
+              </div>
+              <div class="upload-preview-grid" id="noticeImagePreview"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="noticeFileInput">다운로드 파일 첨부 (선택 · 최대 10개)</label>
+            <div class="image-uploader file-uploader">
+              <input
+                type="file"
+                id="noticeFileInput"
+                accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.md,.zip,.pages,.numbers,.key,image/*"
+                multiple
+                class="hidden-file-input"
+              />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnNoticePickFiles">
+                  📎 파일 선택
+                </button>
+                <span class="upload-status" id="noticeFileStatus">PDF, HWP, DOCX, XLSX, PPTX, ZIP 등 · 개당 최대 20MB</span>
+              </div>
+              <div class="upload-file-list" id="noticeFilePreview"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="noticeLinkUrlInput">첨부 링크 (선택)</label>
+              <input type="url" id="noticeLinkUrlInput" placeholder="https://..." />
+            </div>
+            <div class="form-group flex-1">
+              <label for="noticeLinkLabelInput">링크 버튼 이름 (선택)</label>
+              <input type="text" id="noticeLinkLabelInput" maxlength="80" placeholder="예: 설문 참여하기" />
+            </div>
+          </div>
+
+          <p class="form-error hidden" id="noticeEditorError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="noticeEditorModal">취소</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveNotice">공지 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Editor Modal -->
+  <div class="modal-backdrop hidden" id="eventEditorModal" role="dialog" aria-modal="true" aria-labelledby="eventEditorTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3 id="eventEditorTitle">새 학과 일정 추가</h3>
+        <button type="button" class="icon-btn" data-close-modal="eventEditorModal" aria-label="닫기">✕</button>
+      </div>
+      <form id="eventEditorForm">
+        <input type="hidden" id="editEventId" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="eventTitleInput">일정 제목 *</label>
+              <input type="text" id="eventTitleInput" required maxlength="120" placeholder="예: 본과 4학년 종강총회" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="eventCategoryInput">분류 *</label>
+              <select id="eventCategoryInput" required>
+                <option value="임상실습">임상실습</option>
+                <option value="시험/국시">시험/국시</option>
+                <option value="학사/졸업">학사/졸업</option>
+                <option value="행사/모임">행사/모임</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="eventStartDateInput">시작일 *</label>
+              <input type="date" id="eventStartDateInput" required />
+            </div>
+            <div class="form-group flex-1">
+              <label for="eventEndDateInput">종료일</label>
+              <input type="date" id="eventEndDateInput" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="eventTimeInput">시간 (선택)</label>
+              <input type="text" id="eventTimeInput" maxlength="60" placeholder="예: 14:00 - 16:00" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="eventLocationInput">장소 (선택)</label>
+              <input type="text" id="eventLocationInput" maxlength="120" placeholder="예: 수의과대학 본관 101호" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDescInput">상세 메모 (선택)</label>
+            <textarea id="eventDescInput" rows="4" placeholder="준비물이나 참고 사항을 입력해 주세요."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="eventImageInput">사진 첨부 (선택 · 최대 6장)</label>
+            <div class="image-uploader">
+              <input type="file" id="eventImageInput" accept="image/*" multiple class="hidden-file-input" />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnEventPickImages">
+                  📷 사진 선택
+                </button>
+                <span class="upload-status" id="eventImageStatus">포스터·약도·시간표 등 여러 장 가능</span>
+              </div>
+              <div class="upload-preview-grid" id="eventImagePreview"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventFileInput">다운로드 파일 첨부 (선택 · 최대 10개)</label>
+            <div class="image-uploader file-uploader">
+              <input
+                type="file"
+                id="eventFileInput"
+                accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.md,.zip,.pages,.numbers,.key,image/*"
+                multiple
+                class="hidden-file-input"
+              />
+              <div class="upload-toolbar">
+                <button type="button" class="btn btn-outline btn-sm" id="btnEventPickFiles">
+                  📎 파일 선택
+                </button>
+                <span class="upload-status" id="eventFileStatus">시간표·조편성표·양식 파일 · 개당 최대 20MB</span>
+              </div>
+              <div class="upload-file-list" id="eventFilePreview"></div>
+            </div>
+          </div>
+
+          <p class="form-error hidden" id="eventEditorError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="eventEditorModal">취소</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveEvent">일정 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site & Admin Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">사이트 및 관리자 설정</h3>
+        <button type="button" class="icon-btn" data-close-modal="settingsModal" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-settings-tab="general">기본 정보 · D-Day</button>
+        <button type="button" class="settings-tab" data-settings-tab="links">바로가기 링크</button>
+        <button type="button" class="settings-tab" data-settings-tab="security">비밀번호 · 백업</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: General & D-Day -->
+        <form id="settingsGeneralForm" class="settings-pane active" data-pane="general">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="setSiteTitle">사이트 제목</label>
+              <input type="text" id="setSiteTitle" required />
+            </div>
+            <div class="form-group flex-1">
+              <label for="setTermLabel">학기 표시</label>
+              <input type="text" id="setTermLabel" placeholder="2026학년도 2학기" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="setSiteSubtitle">영문/보조 문구</label>
+            <input type="text" id="setSiteSubtitle" />
+          </div>
+
+          <hr class="divider" />
+          <h4 class="sub-heading">히어로 D-Day 카드 설정</h4>
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="setDdayTitle">D-Day 목표명</label>
+              <input type="text" id="setDdayTitle" placeholder="예: 제71회 수의사 국가시험" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="setDdayDate">목표 날짜</label>
+              <input type="date" id="setDdayDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="setDdayNote">응원 / 안내 문구</label>
+            <input type="text" id="setDdayNote" />
+          </div>
+
+          <hr class="divider" />
+          <h4 class="sub-heading">학년 대표 및 안내 정보</h4>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="setRepName">대표자 표시 이름</label>
+              <input type="text" id="setRepName" />
+            </div>
+            <div class="form-group flex-2">
+              <label for="setRepContact">연락처 / 문의 방법</label>
+              <input type="text" id="setRepContact" />
+            </div>
+          </div>
+
+          <div class="settings-footer-inline">
+            <button type="submit" class="btn btn-primary">기본 정보 저장</button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Quick Links -->
+        <form id="settingsLinksForm" class="settings-pane" data-pane="links">
+          <p class="modal-hint">하단 '주요 바로가기' 영역에 표시될 학교 포털, 단톡방, 자료실 링크를 관리합니다.</p>
+          <div id="linksEditorList" class="links-editor-list"></div>
+          <div class="settings-footer-inline space-between">
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddQuickLinkRow">+ 링크 추가</button>
+            <button type="submit" class="btn btn-primary">바로가기 저장</button>
+          </div>
+        </form>
+
+        <!-- Tab 3: Password & Backup -->
+        <div class="settings-pane" data-pane="security">
+          <div id="localPasswordSection">
+            <form id="passwordChangeForm">
+              <h4 class="sub-heading">관리자 비밀번호 변경</h4>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="currentPasswordInput">현재 비밀번호</label>
+                  <input type="password" id="currentPasswordInput" required />
+                </div>
+                <div class="form-group flex-1">
+                  <label for="newPasswordInput">새 비밀번호 (4자 이상)</label>
+                  <input type="password" id="newPasswordInput" required minlength="4" />
+                </div>
+              </div>
+              <p class="form-error hidden" id="passwordChangeError"></p>
+              <div class="settings-footer-inline">
+                <button type="submit" class="btn btn-primary">비밀번호 변경</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="githubConnectionSection" class="hidden">
+            <h4 class="sub-heading">GitHub Pages 관리자 연결 정보</h4>
+            <p class="modal-hint" id="githubConnSummary">연결된 저장소 정보를 확인하는 중...</p>
+            <div class="settings-footer-inline">
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btnDisconnectGithub">토큰 연결 해제 (로그아웃)</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <h4 class="sub-heading">데이터 백업</h4>
+          <p class="modal-hint">등록된 모든 공지사항, 학과 일정, 사이트 설정을 JSON 파일로 안전하게 내려받을 수 있습니다.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="btnDownloadBackup">전체 데이터 JSON 백업 다운로드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Admin Quick Bar (visible on mobile when admin is logged in) -->
+  <div class="mobile-admin-bar hidden" id="mobileAdminBar" aria-label="모바일 과대 관리자 빠른 메뉴">
+    <button type="button" class="btn btn-primary btn-sm" id="btnMobileNewNotice">+ 공지 작성</button>
+    <button type="button" class="btn btn-outline btn-sm" id="btnMobileNewEvent">+ 일정 추가</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="btnMobileSettings">설정</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="btnMobileLogout">로그아웃</button>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="모바일 하단 메뉴">
+    <a href="#notices" class="mobile-nav-item active" data-nav-target="notices">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>공지</span>
+    </a>
+    <a href="#schedule" class="mobile-nav-item" data-nav-target="schedule">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>일정</span>
+    </a>
+    <a href="#links" class="mobile-nav-item" data-nav-target="links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+      <span>바로가기</span>
+    </a>
+  </nav>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop lightbox-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="첨부 사진 크게 보기">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+        <div class="lightbox-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="lightbox-btn" id="lightboxOpenLink">원본 보기 ↗</a>
+          <button type="button" class="lightbox-btn" data-close-modal="lightboxModal" aria-label="닫기">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev hidden" id="btnLightboxPrev" aria-label="이전 사진">‹</button>
+        <img src="" alt="첨부 사진" class="lightbox-img" id="lightboxImg" />
+        <button type="button" class="lightbox-nav next hidden" id="btnLightboxNext" aria-label="다음 사진">›</button>
+      </div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
