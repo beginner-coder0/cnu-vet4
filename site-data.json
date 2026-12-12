@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:20:35",
+  "updated_at": "2026-12-13 01:23:41",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -34,21 +34,6 @@
     ]
   },
   "notices": [
-    {
-      "id": 7,
-      "title": "ㅎㅎㅎㅎㅎ",
-      "category": "필독",
-      "author": "서정우",
-      "is_pinned": false,
-      "content": "ㅎㅎ",
-      "link_url": "",
-      "link_label": "",
-      "images": [],
-      "files": [],
-      "views": 0,
-      "created_at": "2026-12-13 01:20:35",
-      "updated_at": "2026-12-13 01:20:35"
-    },
     {
       "id": 6,
       "title": "테스트",
