@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 01:28:33",
+  "updated_at": "2026-12-13 01:28:36",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -70,20 +70,5 @@
       "updated_at": "2026-12-06 18:40:00"
     }
   ],
-  "events": [
-    {
-      "id": 7,
-      "title": "2026학년도 전기 학위수여식 (졸업식)",
-      "category": "학사/졸업",
-      "start_date": "2027-02-25",
-      "end_date": "2027-02-25",
-      "time_text": "10:30 - 12:00",
-      "location": "충남대학교 정심화국제문화회관",
-      "description": "수의학사 학위수여식 및 본과 4학년 단체 기념사진 촬영 예정입니다.",
-      "images": [],
-      "files": [],
-      "created_at": "2026-12-12 20:49:52",
-      "updated_at": "2026-12-12 20:49:52"
-    }
-  ]
+  "events": []
 }
