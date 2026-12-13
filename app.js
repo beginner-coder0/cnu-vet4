@@ -1304,12 +1304,6 @@
 
     const container = $("groupSelectorTabs");
     container.innerHTML = GROUP_NUMBERS.map((num) => {
-      const count = state.groupEvents.filter(
-        (ev) =>
-          Array.isArray(ev.groups) &&
-          ev.groups.map(Number).includes(num) &&
-          (ev.end_date || ev.start_date) >= state.todayStr
-      ).length;
       const active = activeGroup === num ? "active" : "";
       return `
         <button
@@ -1320,7 +1314,6 @@
           data-select-group="${num}"
         >
           <span>${num}조</span>
-          ${count > 0 ? `<span class="group-tab-count">${count}</span>` : ""}
         </button>
       `;
     }).join("");
@@ -2314,7 +2307,7 @@
       });
 
     if ("IntersectionObserver" in window && mobileNavLinks.length > 0) {
-      const sections = ["notices", "schedule", "group-schedule", "links"]
+      const sections = ["notices", "schedule", "group-schedule"]
         .map((id) => $(id))
         .filter(Boolean);
       const observer = new IntersectionObserver(
