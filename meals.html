@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0052A4" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230052A4'/%3E%3Cpath d='M18 7.5L27 11.2V18.3C27 23.6 23.2 27.6 18 29.2C12.8 27.6 9 23.6 9 18.3V11.2L18 7.5Z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M18 13.5V22.5M13.5 18H22.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>오늘의 학식 · 긱식 | 충남대학교 수의과대학 본과 4학년</title>
+  <meta name="description" content="충남대학교 학생생활관(긱식) 및 학식 오늘의 식단 안내" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css?v=20261214-1" />
+</head>
+<body class="meals-page">
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#cnuGradMeal)" />
+            <path d="M18 7.5L27 11.2V18.3C27 23.6 23.2 27.6 18 29.2C12.8 27.6 9 23.6 9 18.3V11.2L18 7.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18 13.5V22.5M13.5 18H22.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="cnuGradMeal" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0052A4"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>오늘의 학식 · 긱식</strong>
+          <small>충남대학교 수의과대학 본과 4학년</small>
+        </span>
+      </a>
+
+      <div class="meals-nav-actions">
+        <a href="./index.html" class="btn btn-outline btn-sm">← 학과 공지</a>
+        <a
+          href="https://dorm.cnu.ac.kr/html/kr/sub04/sub04_040301.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost btn-sm"
+          id="mealSourceLink"
+        >
+          원본 식단표 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Header Banner -->
+  <section class="meals-hero">
+    <div class="container meals-hero-inner">
+      <div>
+        <span class="meals-hero-kicker">CNU CAMPUS DINING</span>
+        <h1 class="meals-hero-title">오늘의 식단</h1>
+        <p class="meals-hero-date" id="mealsSelectedDateLabel">식단 정보를 불러오는 중...</p>
+      </div>
+
+      <div class="meal-source-tabs" role="tablist" aria-label="식당 선택">
+        <button type="button" class="meal-source-tab active" data-meal-source="dorm" role="tab" aria-selected="true">
+          <span>학생생활관 (긱식)</span>
+        </button>
+        <button type="button" class="meal-source-tab" data-meal-source="campus" role="tab" aria-selected="false">
+          <span>학생회관 (학식)</span>
+          <span class="soon-pill">준비중</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Meals Area -->
+  <main class="meals-main">
+    <div class="container">
+      <!-- Dorm View -->
+      <div id="dormMealsView">
+        <div class="meals-day-bar">
+          <div class="meals-day-tabs" id="mealsDayTabs" role="tablist" aria-label="요일 선택"></div>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btnMealToday">오늘 보기</button>
+        </div>
+
+        <div class="meals-grid" id="mealsGrid">
+          <div class="empty-state">식단표를 불러오는 중입니다...</div>
+        </div>
+
+        <div class="meals-meta-bar">
+          <span id="mealsUpdatedText">업데이트 확인 중...</span>
+          <span>원산지·알레르기 표기를 제외한 메뉴 요약이며, 식당 사정에 따라 변경될 수 있습니다.</span>
+        </div>
+      </div>
+
+      <!-- Campus (학식) Placeholder View -->
+      <div id="campusMealsView" class="hidden">
+        <div class="card meals-coming-soon">
+          <div class="meals-coming-soon-icon" aria-hidden="true">🍽️</div>
+          <h2>학식 메뉴는 곧 추가됩니다</h2>
+          <p>
+            현재 학생생활관(긱식) 식단이 먼저 연동되어 있습니다.<br />
+            충남대학교 학생회관(학식) 식단도 곧 같은 방식으로 깔끔하게 확인하실 수 있도록 준비하겠습니다.
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSwitchBackToDorm">
+            긱식 메뉴 보기
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer meals-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>충남대학교 수의과대학 본과 4학년 · 식단 안내</strong>
+      </div>
+      <div class="footer-actions">
+        <a href="./index.html" class="footer-link">학과 공지 메인</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./meals.js?v=20261214-1"></script>
+</body>
+</html>

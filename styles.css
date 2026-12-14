@@ -2848,7 +2848,7 @@ textarea {
     bottom: 0;
     z-index: 45;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border-light);
@@ -2896,5 +2896,466 @@ textarea {
   .toast {
     justify-content: center;
     text-align: center;
+  }
+}
+
+/* ==================== MEALS PAGE (오늘의 학식 · 긱식) ==================== */
+
+.nav-link-meal {
+  color: var(--cnu-blue);
+  font-weight: 700;
+}
+
+.meals-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.meals-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meals-hero {
+  background: linear-gradient(135deg, #003b7a 0%, #0052a4 56%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 28px 0 30px;
+}
+
+.meals-hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.meals-hero-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #e0f2fe;
+  margin-bottom: 8px;
+}
+
+.meals-hero-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.meals-hero-date {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}
+
+.meal-source-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.meal-source-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.meal-source-tab:hover {
+  color: #ffffff;
+}
+
+.meal-source-tab.active {
+  background: #ffffff;
+  color: var(--cnu-blue);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.soon-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.meal-source-tab.active .soon-pill {
+  background: var(--cnu-soft);
+  color: var(--cnu-blue);
+}
+
+.meals-main {
+  flex: 1;
+  padding: 24px 0 48px;
+}
+
+.meals-day-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.meals-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  max-width: 620px;
+}
+
+.meal-day-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.meal-day-tab:hover {
+  border-color: var(--cnu-soft-border);
+  color: var(--cnu-blue);
+}
+
+.meal-day-tab.is-today {
+  border-color: var(--cnu-soft-border);
+  background: var(--cnu-soft);
+}
+
+.meal-day-tab.active {
+  background: var(--cnu-blue);
+  border-color: var(--cnu-blue);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 82, 164, 0.22);
+}
+
+.meal-day-weekday {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.meal-day-num {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.meal-today-dot {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--cnu-blue);
+  color: #ffffff;
+}
+
+.meal-day-tab.active .meal-today-dot {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.meal-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.meal-card.is-current-meal {
+  border-color: var(--cnu-blue);
+  box-shadow: 0 8px 24px rgba(0, 82, 164, 0.12);
+}
+
+.meal-card-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.meal-card.is-current-meal .meal-card-header {
+  background: var(--cnu-soft);
+  border-bottom-color: var(--cnu-soft-border);
+}
+
+.meal-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.meal-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.meal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.meal-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.meal-card-hours {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.meal-now-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cnu-blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.meal-special-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.meal-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.meal-course-block {
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.meal-course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.meal-course-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--cnu-blue);
+}
+
+.meal-course-kcal {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.meal-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meal-item-list li {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.meal-extras-box {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meal-extras-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.meal-extras-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meal-extra-chip {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cnu-blue);
+  background: var(--cnu-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.meal-empty-slot {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.meals-meta-bar {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.meals-coming-soon {
+  padding: 48px 24px;
+  text-align: center;
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+.meals-coming-soon-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.meals-coming-soon h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.meals-coming-soon p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.meals-footer {
+  padding-bottom: 24px !important;
+}
+
+@media (max-width: 960px) {
+  .meals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .meals-hero {
+    padding: 22px 0 24px;
+  }
+
+  .meals-hero-title {
+    font-size: 24px;
+  }
+
+  .meal-source-tabs {
+    width: 100%;
+  }
+
+  .meal-source-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .meals-day-tabs {
+    max-width: none;
+    gap: 5px;
+  }
+
+  .meal-day-tab {
+    padding: 8px 2px;
+  }
+
+  .meal-day-num {
+    font-size: 14.5px;
+  }
+
+  .meals-nav-actions .btn-ghost {
+    display: none;
   }
 }
