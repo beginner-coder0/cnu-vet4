@@ -1,0 +1,34 @@
+name: Update Dorm Meals
+
+on:
+  schedule:
+    - cron: "30 21 * * *"
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-meals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch CNU Dormitory weekly meals
+        run: python3 scripts/fetch_meals.py
+      - name: Commit updated meals-data.json if changed
+        run: |
+          if git diff --quiet meals-data.json; then
+            echo "No changes in meals-data.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add meals-data.json
+          git commit -m "Auto-update CNU dorm meals"
+          git push
