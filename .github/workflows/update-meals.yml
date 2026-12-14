@@ -2,8 +2,8 @@ name: Update Dorm Meals
 
 on:
   schedule:
-    - cron: "30 21 * * *"
-    - cron: "30 2 * * *"
+    # 매주 월요일 오전 7:00 (한국시간 KST) = 매주 일요일 22:00 (UTC) 주 1회 자동 갱신
+    - cron: "0 22 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -15,12 +15,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Fetch CNU Dormitory weekly meals
         run: python3 scripts/fetch_meals.py
+
       - name: Commit updated meals-data.json if changed
         run: |
           if git diff --quiet meals-data.json; then
