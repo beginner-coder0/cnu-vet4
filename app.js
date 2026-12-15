@@ -935,13 +935,9 @@
     $("footerTitle").textContent = title;
 
     const pinnedCount = state.notices.filter((n) => n.is_pinned).length;
-    const upcomingCount = state.events.filter(
-      (ev) => (ev.end_date || ev.start_date) >= state.todayStr
-    ).length;
 
     $("statNoticeCount").textContent = `${state.notices.length}건`;
     $("statPinnedCount").textContent = `${pinnedCount}건`;
-    $("statUpcomingCount").textContent = `${upcomingCount}건`;
 
     $("ddayTitle").textContent = s.dday_title || "주요 일정 미설정";
     $("ddayNote").textContent = s.dday_note || "";
