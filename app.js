@@ -1409,7 +1409,7 @@
               ${visibleEvents
                 .map(
                   (ev) =>
-                    `<span class="cal-event-pill cat-${escapeHtml(ev.category)} ${ev._isCommon ? "is-common-overlay" : ""}" title="${escapeHtml(ev._isCommon ? `[학과공통] ${ev.title}` : ev.title)}">${ev._isCommon ? "[공통] " : ""}${escapeHtml(ev.title)}</span>`
+                    `<span class="cal-event-pill cat-${escapeHtml(ev.category)} ${ev._isCommon ? "is-common-overlay" : ""}" title="${escapeHtml(ev._isCommon ? `[학과공통] ${ev.title}` : ev.title)}">${escapeHtml(ev.title)}</span>`
                 )
                 .join("")}
               ${moreCount > 0 ? `<span class="cal-more">+${moreCount}건</span>` : ""}
