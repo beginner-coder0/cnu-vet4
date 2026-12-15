@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 16:55:14",
+  "updated_at": "2026-12-15 17:00:13",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -53,6 +53,21 @@
       "views": 7,
       "created_at": "2026-12-12 21:10:34",
       "updated_at": "2026-12-15 16:55:14"
+    },
+    {
+      "id": 7,
+      "title": "로테이션 조 전반기 후반기 결정",
+      "category": "필독",
+      "author": "서정우",
+      "is_pinned": false,
+      "content": ".",
+      "link_url": "",
+      "link_label": "",
+      "images": [],
+      "files": [],
+      "views": 0,
+      "created_at": "2026-12-15 17:00:13",
+      "updated_at": "2026-12-15 17:00:13"
     }
   ],
   "events": [
