@@ -3096,6 +3096,21 @@ textarea {
   align-items: stretch;
 }
 
+.meals-grid.meals-grid-single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+.meal-day-tab.is-closed:not(.active) {
+  opacity: 0.62;
+}
+
+.meal-price-badge {
+  color: var(--cnu-blue);
+  background: var(--cnu-soft);
+  border-color: var(--cnu-soft-border);
+}
+
 .meal-card {
   display: flex;
   flex-direction: column;

@@ -14,6 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_PATH = BASE_DIR / "meals-data.json"
 
 DORM_URL = "https://dorm.cnu.ac.kr/html/kr/sub04/sub04_040301.html"
+CAMPUS_BASE_URL = (
+    "https://mobileadmin.cnu.ac.kr/food/index.jsp"
+    "?searchYmd={ymd_dot}&searchLang=OCL04.10&searchView=cafeteria"
+    "&searchCafeteria=OCL03.02&Language_gb=OCL04.10"
+)
+CAMPUS_TARGET_BUILDING = "생활과학대학"
 KST = timezone(timedelta(hours=9))
 USER_AGENT = "Mozilla/5.0 (compatible; CNUVet4MealBot/1.0)"
 
@@ -66,6 +73,11 @@ def fetch_html(url: str, timeout: int = 15) -> str:
 def clean_menu_line(line: str) -> str:
     """Remove origin info, allergy numbers, and noisy markers while preserving dish names."""
     s = html.unescape(line).replace("\xa0", " ").strip()
+    if not s:
+        return ""
+
+    # Remove English meat-inclusion notes e.g. (chicken included), (pork included)
+    s = re.sub(r"\([^)]*\bincluded\b[^)]*\)", "", s, flags=re.IGNORECASE).strip()
     if not s:
         return ""
 
@@ -256,6 +268,261 @@ def extract_hours(page_html: str) -> dict[str, str]:
     return hours
 
 
+# ==================== CAMPUS CAFETERIA (생활과학대학 중식) ====================
+
+
+class _MenuTableParser(HTMLParser):
+    """Minimal rowspan/colspan-aware HTML table parser for mobileadmin.cnu.ac.kr."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.in_target_table = False
+        self.table_depth = 0
+        self.in_row = False
+        self.in_cell = False
+        self.cell_tag = ""
+        self.cell_rowspan = 1
+        self.cell_colspan = 1
+        self.cell_buf: list[str] = []
+        self.current_row: list[dict[str, Any]] = []
+        self.rows: list[list[dict[str, Any]]] = []
+        self.done = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self.done:
+            return
+        t = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+
+        if t == "table":
+            if not self.in_target_table and "menu-tbl" in attr_map.get("class", ""):
+                self.in_target_table = True
+                self.table_depth = 1
+                return
+            if self.in_target_table:
+                self.table_depth += 1
+
+        if not self.in_target_table:
+            return
+
+        if t == "tr" and self.table_depth == 1:
+            self.in_row = True
+            self.current_row = []
+        elif t in ("th", "td") and self.in_row and self.table_depth == 1:
+            self.in_cell = True
+            self.cell_tag = t
+            try:
+                self.cell_rowspan = max(1, int(attr_map.get("rowspan") or "1"))
+            except ValueError:
+                self.cell_rowspan = 1
+            try:
+                self.cell_colspan = max(1, int(attr_map.get("colspan") or "1"))
+            except ValueError:
+                self.cell_colspan = 1
+            self.cell_buf = []
+        elif self.in_cell:
+            # Preserve inner tags like <h3>, <p>, <br>, <li> for structured extraction
+            attr_str = "".join(f' {k}="{v}"' for k, v in attr_map.items())
+            self.cell_buf.append(f"<{t}{attr_str}>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.done or not self.in_target_table:
+            return
+        t = tag.lower()
+        if t == "table":
+            self.table_depth -= 1
+            if self.table_depth <= 0:
+                self.in_target_table = False
+                self.done = True
+            return
+        if t in ("th", "td") and self.in_cell and self.table_depth == 1:
+            self.current_row.append(
+                {
+                    "tag": self.cell_tag,
+                    "rowspan": self.cell_rowspan,
+                    "colspan": self.cell_colspan,
+                    "html": "".join(self.cell_buf).strip(),
+                }
+            )
+            self.in_cell = False
+            self.cell_buf = []
+        elif t == "tr" and self.in_row and self.table_depth == 1:
+            if self.current_row:
+                self.rows.append(self.current_row)
+            self.in_row = False
+            self.current_row = []
+        elif self.in_cell:
+            self.cell_buf.append(f"</{t}>")
+
+    def handle_data(self, data: str) -> None:
+        if self.in_cell:
+            self.cell_buf.append(data)
+
+    def handle_entityref(self, name: str) -> None:
+        if self.in_cell:
+            self.cell_buf.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        if self.in_cell:
+            self.cell_buf.append(f"&#{name};")
+
+
+def _expand_table_grid(raw_rows: list[list[dict[str, Any]]]) -> list[list[dict[str, Any]]]:
+    grid: list[list[dict[str, Any] | None]] = []
+    for r_idx, row in enumerate(raw_rows):
+        while len(grid) <= r_idx:
+            grid.append([])
+        c_idx = 0
+        for cell in row:
+            while c_idx < len(grid[r_idx]) and grid[r_idx][c_idx] is not None:
+                c_idx += 1
+            # Clamp extreme rowspans like rowspan="100" to remaining row count
+            rs = min(cell["rowspan"], max(1, len(raw_rows) - r_idx))
+            cs = cell["colspan"]
+            for dr in range(rs):
+                while len(grid) <= r_idx + dr:
+                    grid.append([])
+                target_row = grid[r_idx + dr]
+                while len(target_row) < c_idx + cs:
+                    target_row.append(None)
+                for dc in range(cs):
+                    target_row[c_idx + dc] = cell
+            c_idx += cs
+    return [[c if c is not None else {"tag": "td", "html": ""} for c in row] for row in grid]
+
+
+def _strip_tags(fragment: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).replace("\xa0", " ").strip()
+
+
+def _format_campus_course_title(raw_title: str, audience: str) -> tuple[str, str]:
+    """Split '정식(6000)' into ('정식', '6,000원') and tag non-student menus if needed."""
+    cleaned = html.unescape(raw_title).strip()
+    price = ""
+    m = re.match(r"^(.*?)\s*\(\s*(\d{3,6})\s*원?\s*\)\s*$", cleaned)
+    if m:
+        name = m.group(1).strip() or "정식"
+        price = f"{int(m.group(2)):,}원"
+    else:
+        name = cleaned or "정식"
+    if audience and audience != "학생":
+        name = f"{audience} · {name}"
+    return name, price
+
+
+def _parse_campus_cell_courses(cell_html: str, audience: str) -> list[dict[str, Any]]:
+    plain = _strip_tags(cell_html)
+    if not plain or "운영안함" in plain or "미운영" in plain or "등록된 식단이 없습니다" in plain:
+        return []
+
+    courses: list[dict[str, Any]] = []
+    li_blocks = re.findall(r"<li[^>]*>([\s\S]*?)</li>", cell_html, flags=re.IGNORECASE)
+    blocks = li_blocks if li_blocks else [cell_html]
+
+    for block in blocks:
+        title_match = re.search(r"<h3[^>]*>([\s\S]*?)</h3>", block, flags=re.IGNORECASE)
+        raw_title = _strip_tags(title_match.group(1)) if title_match else "정식"
+        course_name, price = _format_campus_course_title(raw_title, audience)
+
+        p_match = re.search(r"<p[^>]*>([\s\S]*?)</p>", block, flags=re.IGNORECASE)
+        body_html = p_match.group(1) if p_match else re.sub(r"<h3[^>]*>[\s\S]*?</h3>", "", block, flags=re.I)
+
+        normalized = body_html.replace("\r\n", "\n").replace("\r", "\n")
+        normalized = re.sub(r"<br\s*/?>\n?", "\n", normalized, flags=re.IGNORECASE)
+        normalized = re.sub(r"<[^>]+>", "", normalized)
+
+        items: list[str] = []
+        for raw_line in normalized.split("\n"):
+            cleaned = clean_menu_line(raw_line)
+            if not cleaned or "운영안함" in cleaned:
+                continue
+            if not HANGUL_RE.search(cleaned) and LATIN_RE.search(cleaned):
+                continue
+            items.append(cleaned)
+
+        if items:
+            courses.append(
+                {
+                    "name": course_name,
+                    "price": price,
+                    "items": items,
+                }
+            )
+    return courses
+
+
+def parse_campus_life_science_lunch(page_html: str) -> dict[str, Any]:
+    """Extract only 생활과학대학 중식 from mobileadmin.cnu.ac.kr/food/index.jsp."""
+    parser = _MenuTableParser()
+    parser.feed(page_html)
+    if not parser.rows:
+        return {"courses": [], "closed": True}
+
+    grid = _expand_table_grid(parser.rows)
+    if not grid:
+        return {"courses": [], "closed": True}
+
+    header_row = grid[0]
+    target_col = -1
+    for idx, cell in enumerate(header_row):
+        if CAMPUS_TARGET_BUILDING in _strip_tags(cell["html"]):
+            target_col = idx
+            break
+    if target_col < 0:
+        return {"courses": [], "closed": True}
+
+    courses: list[dict[str, Any]] = []
+    for row in grid[1:]:
+        if len(row) <= target_col:
+            continue
+        meal_type = _strip_tags(row[0]["html"])
+        audience = _strip_tags(row[1]["html"]) if len(row) > 1 else ""
+        if "중식" not in meal_type:
+            continue
+        cell_courses = _parse_campus_cell_courses(row[target_col]["html"], audience)
+        courses.extend(cell_courses)
+
+    return {
+        "courses": courses,
+        "closed": len(courses) == 0,
+    }
+
+
+def fetch_campus_week(week_dates: list[str]) -> dict[str, Any]:
+    days: dict[str, Any] = {}
+    for dt_str in week_dates:
+        ymd_dot = dt_str.replace("-", ".")
+        url = CAMPUS_BASE_URL.format(ymd_dot=ymd_dot)
+        try:
+            dt_obj = datetime.strptime(dt_str, "%Y-%m-%d")
+            weekday_ko = WEEKDAYS_KO[dt_obj.weekday()]
+        except ValueError:
+            weekday_ko = ""
+        try:
+            page_html = fetch_html(url)
+            lunch_data = parse_campus_life_science_lunch(page_html)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            lunch_data = {"courses": [], "closed": True}
+        days[dt_str] = {
+            "date": dt_str,
+            "weekday": weekday_ko,
+            "source_url": url,
+            "lunch": lunch_data,
+        }
+
+    default_dot = week_dates[0].replace("-", ".") if week_dates else datetime.now(KST).strftime("%Y.%m.%d")
+    return {
+        "name": "생활과학대학 (학식)",
+        "meal_scope": "중식",
+        "hours": {
+            "lunch": "11:30~13:30 (평일 운영)",
+        },
+        "source_url": CAMPUS_BASE_URL.format(ymd_dot=default_dot),
+        "week_dates": week_dates,
+        "days": days,
+    }
+
+
 def build_meals_data() -> dict[str, Any]:
     now_kst = datetime.now(KST)
     today_str = now_kst.strftime("%Y-%m-%d")
@@ -263,7 +530,6 @@ def build_meals_data() -> dict[str, Any]:
     base_html = fetch_html(DORM_URL)
     week_dates = extract_week_dates(base_html)
     if not week_dates:
-        # Fallback to current week's Mon-Sun
         monday = now_kst.date() - timedelta(days=now_kst.weekday())
         week_dates = [(monday + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)]
 
@@ -284,6 +550,8 @@ def build_meals_data() -> dict[str, Any]:
             **parsed,
         }
 
+    campus_data = fetch_campus_week(week_dates)
+
     return {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M:%S"),
         "dorm": {
@@ -293,11 +561,7 @@ def build_meals_data() -> dict[str, Any]:
             "week_dates": week_dates,
             "days": days,
         },
-        "campus": {
-            "name": "충남대학교 학생회관 (학식)",
-            "status": "coming_soon",
-            "days": {},
-        },
+        "campus": campus_data,
     }
 
 

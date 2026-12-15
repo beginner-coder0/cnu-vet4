@@ -55,19 +55,26 @@
     return "";
   }
 
+  function getActiveSection() {
+    if (!state.data) return null;
+    return state.source === "campus" ? state.data.campus : state.data.dorm;
+  }
+
   function renderSourceTabs() {
     document.querySelectorAll("[data-meal-source]").forEach((btn) => {
       const isActive = btn.dataset.mealSource === state.source;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
     });
-    $("dormMealsView").classList.toggle("hidden", state.source !== "dorm");
-    $("campusMealsView").classList.toggle("hidden", state.source !== "campus");
   }
 
   function renderDayTabs() {
-    const dorm = state.data?.dorm;
-    const dates = Array.isArray(dorm?.week_dates) ? dorm.week_dates : [];
+    const section = getActiveSection() || state.data?.dorm;
+    const dates = Array.isArray(section?.week_dates)
+      ? section.week_dates
+      : Array.isArray(state.data?.dorm?.week_dates)
+      ? state.data.dorm.week_dates
+      : [];
     const container = $("mealsDayTabs");
 
     if (dates.length === 0) {
@@ -81,16 +88,18 @@
 
     container.innerHTML = dates
       .map((dt) => {
-        const dayObj = dorm.days?.[dt];
+        const dayObj = section?.days?.[dt] || state.data?.dorm?.days?.[dt];
         const parts = dt.split("-");
         const dayNum = Number(parts[2] || 0);
         const weekday = dayObj?.weekday || "";
         const isToday = dt === state.todayStr;
         const isActive = dt === state.selectedDate;
+        const isClosedCampus =
+          state.source === "campus" && dayObj && dayObj.lunch && dayObj.lunch.closed;
         return `
           <button
             type="button"
-            class="meal-day-tab ${isActive ? "active" : ""} ${isToday ? "is-today" : ""}"
+            class="meal-day-tab ${isActive ? "active" : ""} ${isToday ? "is-today" : ""} ${isClosedCampus ? "is-closed" : ""}"
             role="tab"
             aria-selected="${isActive ? "true" : "false"}"
             data-meal-date="${escapeHtml(dt)}"
@@ -104,9 +113,21 @@
       .join("");
   }
 
-  function renderMealsGrid() {
+  function updateSourceLink() {
+    const linkEl = $("mealSourceLink");
+    if (!linkEl) return;
+    if (state.source === "campus") {
+      const dayUrl = state.data?.campus?.days?.[state.selectedDate]?.source_url;
+      linkEl.href = dayUrl || state.data?.campus?.source_url || "https://mobileadmin.cnu.ac.kr/food/index.jsp";
+    } else {
+      linkEl.href = state.data?.dorm?.source_url || "https://dorm.cnu.ac.kr/html/kr/sub04/sub04_040301.html";
+    }
+  }
+
+  function renderDormMealsGrid() {
     const dorm = state.data?.dorm;
     const grid = $("mealsGrid");
+    grid.classList.remove("meals-grid-single");
 
     if (!dorm || !dorm.days) {
       grid.innerHTML = `<div class="empty-state">등록된 기숙사 식단 데이터가 없습니다.</div>`;
@@ -116,9 +137,6 @@
     const dayData = dorm.days[state.selectedDate];
     const isToday = state.selectedDate === state.todayStr;
     const activeSlot = isToday ? getActiveMealSlotKey() : "";
-
-    $("mealsSelectedDateLabel").textContent =
-      formatKoreanFullDate(state.selectedDate) + (isToday ? " · 오늘" : "");
 
     if (!dayData) {
       grid.innerHTML = `
@@ -204,15 +222,102 @@
     }).join("");
   }
 
+  function renderCampusMealsGrid() {
+    const campus = state.data?.campus;
+    const grid = $("mealsGrid");
+    grid.classList.add("meals-grid-single");
+
+    if (!campus || !campus.days) {
+      grid.innerHTML = `<div class="empty-state">등록된 생활과학대학 학식 데이터가 없습니다.</div>`;
+      return;
+    }
+
+    const dayData = campus.days[state.selectedDate];
+    const isToday = state.selectedDate === state.todayStr;
+    const isLunchTime = isToday && getActiveMealSlotKey() === "lunch";
+
+    if (!dayData) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          선택한 날짜(${escapeHtml(state.selectedDate)})의 생활과학대학 학식 정보가 아직 없습니다.<br />
+          상단 <strong>원본 식단표 ↗</strong>에서 확인해 주세요.
+        </div>
+      `;
+      return;
+    }
+
+    const lunch = dayData.lunch || { courses: [], closed: true };
+    const courses = Array.isArray(lunch.courses) ? lunch.courses : [];
+    const isWeekend = dayData.weekday === "토" || dayData.weekday === "일";
+    const hoursText = campus.hours?.lunch || "11:30~13:30 (평일 운영)";
+
+    const bodyHtml =
+      courses.length > 0
+        ? courses
+            .map(
+              (c) => `
+              <div class="meal-course-block">
+                <div class="meal-course-head">
+                  <span class="meal-course-name">${escapeHtml(c.name || "정식")}</span>
+                  ${c.price ? `<span class="meal-course-kcal meal-price-badge">${escapeHtml(c.price)}</span>` : ""}
+                </div>
+                <ul class="meal-item-list">
+                  ${(c.items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                </ul>
+              </div>
+            `
+            )
+            .join("")
+        : `
+          <div class="meal-empty-slot">
+            ${
+              isWeekend
+                ? "주말에는 생활과학대학 학생식당을 운영하지 않습니다."
+                : "등록된 중식 메뉴가 없거나 미운영일입니다."
+            }
+          </div>
+        `;
+
+    grid.innerHTML = `
+      <article class="card meal-card meal-card-campus ${isLunchTime && courses.length > 0 ? "is-current-meal" : ""}">
+        <div class="meal-card-header">
+          <div class="meal-card-title-wrap">
+            <span class="meal-icon" aria-hidden="true">☀️</span>
+            <div>
+              <div class="meal-title-row">
+                <h2 class="meal-card-title">생활과학대학 중식</h2>
+                ${isLunchTime && courses.length > 0 ? '<span class="meal-now-badge">점심 시간</span>' : ""}
+              </div>
+              <span class="meal-card-hours">${escapeHtml(hoursText)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="meal-card-body">
+          ${bodyHtml}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderMealsGrid() {
+    const isToday = state.selectedDate === state.todayStr;
+    $("mealsSelectedDateLabel").textContent =
+      formatKoreanFullDate(state.selectedDate) + (isToday ? " · 오늘" : "");
+
+    if (state.source === "campus") {
+      renderCampusMealsGrid();
+    } else {
+      renderDormMealsGrid();
+    }
+  }
+
   function renderAll() {
     renderSourceTabs();
     renderDayTabs();
     renderMealsGrid();
+    updateSourceLink();
     if (state.data?.updated_at) {
       $("mealsUpdatedText").textContent = `최근 갱신: ${state.data.updated_at.slice(0, 16).replace(/-/g, ".")} (KST)`;
-    }
-    if (state.data?.dorm?.source_url) {
-      $("mealSourceLink").href = state.data.dorm.source_url;
     }
   }
 
@@ -220,28 +325,22 @@
     document.querySelectorAll("[data-meal-source]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.source = btn.dataset.mealSource;
-        renderSourceTabs();
+        renderAll();
       });
-    });
-
-    $("btnSwitchBackToDorm").addEventListener("click", () => {
-      state.source = "dorm";
-      renderSourceTabs();
     });
 
     $("mealsDayTabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-meal-date]");
       if (!btn) return;
       state.selectedDate = btn.dataset.mealDate;
-      renderDayTabs();
-      renderMealsGrid();
+      renderAll();
     });
 
     $("btnMealToday").addEventListener("click", () => {
-      if (state.data?.dorm?.week_dates?.includes(state.todayStr)) {
+      const dates = state.data?.dorm?.week_dates || [];
+      if (dates.includes(state.todayStr)) {
         state.selectedDate = state.todayStr;
-        renderDayTabs();
-        renderMealsGrid();
+        renderAll();
       }
     });
   }
@@ -256,7 +355,7 @@
         throw new Error("식단 데이터(meals-data.json)를 불러오지 못했습니다.");
       }
       state.data = await res.json();
-      const weekDates = state.data?.dorm?.week_dates || [];
+      const weekDates = state.data?.dorm?.week_dates || state.data?.campus?.week_dates || [];
       if (weekDates.includes(state.todayStr)) {
         state.selectedDate = state.todayStr;
       } else if (weekDates.length > 0) {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 20:00:41",
+  "updated_at": "2026-12-15 16:47:53",
   "dorm": {
     "name": "충남대학교 학생생활관 (긱식)",
     "source_url": "https://dorm.cnu.ac.kr/html/kr/sub04/sub04_040301.html",
@@ -576,8 +576,145 @@
     }
   },
   "campus": {
-    "name": "충남대학교 학생회관 (학식)",
-    "status": "coming_soon",
-    "days": {}
+    "name": "생활과학대학 (학식)",
+    "meal_scope": "중식",
+    "hours": {
+      "lunch": "11:30~13:30 (평일 운영)"
+    },
+    "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.14&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+    "week_dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "days": {
+      "2026-12-14": {
+        "date": "2026-12-14",
+        "weekday": "월",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.14&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "해물짬뽕국",
+                "짜장볶음우동",
+                "맛쵸킹탕수육",
+                "떠먹는 요거트",
+                "단무지"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-15": {
+        "date": "2026-12-15",
+        "weekday": "화",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.15&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "등심돈까스",
+                "맑은우동국물",
+                "크림소스팬네파스타",
+                "나쵸샐러드",
+                "단무지"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-16": {
+        "date": "2026-12-16",
+        "weekday": "수",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.16&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "닭곰탕",
+                "바싹불고기육전",
+                "떡잡채",
+                "카레소스",
+                "깍두기"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-17": {
+        "date": "2026-12-17",
+        "weekday": "목",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.17&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "치즈닭갈비덮밥",
+                "유부된장국",
+                "들기름비빔우동",
+                "회오리감자",
+                "단무지"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-18": {
+        "date": "2026-12-18",
+        "weekday": "금",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.18&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "베테랑칼국수",
+                "작은밥",
+                "소떡소떡볶음",
+                "순대야채볶음",
+                "단무지"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-19": {
+        "date": "2026-12-19",
+        "weekday": "토",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.19&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [],
+          "closed": true
+        }
+      },
+      "2026-12-20": {
+        "date": "2026-12-20",
+        "weekday": "일",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.20&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [],
+          "closed": true
+        }
+      }
+    }
   }
 }
