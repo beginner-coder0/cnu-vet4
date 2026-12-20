@@ -1551,8 +1551,8 @@
         .join("");
     }
 
-    $("infoRepName").textContent = s.rep_name || "본과 4학년 과대";
-    $("infoRepContact").textContent = s.rep_contact || "-";
+    if ($("infoRepName")) $("infoRepName").textContent = s.rep_name || "본과 4학년 과대";
+    if ($("infoRepContact")) $("infoRepContact").textContent = s.rep_contact || "-";
   }
 
   // ==================== NOTICE READER & EDITORS ====================

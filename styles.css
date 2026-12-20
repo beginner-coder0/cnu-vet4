@@ -1473,9 +1473,9 @@ textarea {
 
 .links-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 0;
 }
 
 .quick-link-card {
