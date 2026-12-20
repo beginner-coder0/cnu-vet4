@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 17:00:13",
+  "updated_at": "2026-12-20 13:03:30",
   "settings": {
     "site_title": "본과 4학년 1학기",
     "site_subtitle": "CNU College of Veterinary Medicine",
@@ -20,16 +20,6 @@
         "title": "충남대 수의과대학",
         "desc": "대학 공지사항 및 학사 안내",
         "url": "https://vet.cnu.ac.kr"
-      },
-      {
-        "title": "충남대 부속동물병원",
-        "desc": "임상실습 및 진료부 안내",
-        "url": "https://cnuah.cnu.ac.kr"
-      },
-      {
-        "title": "농림축산검역본부 (국시)",
-        "desc": "수의사 국가시험 공고 및 응시표",
-        "url": "https://www.qia.go.kr"
       }
     ]
   },
