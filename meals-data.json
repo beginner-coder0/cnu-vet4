@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 16:47:53",
+  "updated_at": "2026-12-21 09:50:41",
   "dorm": {
     "name": "충남대학교 학생생활관 (긱식)",
     "source_url": "https://dorm.cnu.ac.kr/html/kr/sub04/sub04_040301.html",
@@ -9,48 +9,35 @@
       "dinner": "17:00~19:30 (주말·공휴일 17:30~19:00)"
     },
     "week_dates": [
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20"
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
     ],
     "days": {
-      "2026-12-14": {
-        "date": "2026-12-14",
+      "2026-12-21": {
+        "date": "2026-12-21",
         "weekday": "월",
         "breakfast": {
           "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "720kcal",
+              "calories": "850kcal",
               "items": [
                 "잡곡밥",
-                "조랑떡국",
-                "미니돈까스*케찹",
-                "명엽채조림",
-                "오이지무침",
-                "포기김치"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "754kcal",
-              "items": [
-                "식빵&쨈&버터",
-                "단팥크림빵",
-                "씨리얼&쇠고기스프",
-                "단호박샐러드",
-                "계란후라이-제한"
+                "치킨너겟&머스터드S",
+                "순두부된장국",
+                "명엽채볶음",
+                "호박볶음/포기김치9",
+                "식빵&잼&버터&씨리얼&우유"
               ]
             }
           ],
-          "extras": [
-            "우유(공통)"
-          ]
+          "extras": []
         },
         "lunch": {
           "badges": [],
@@ -60,22 +47,11 @@
               "calories": "841kcal",
               "items": [
                 "잡곡밥",
-                "계란국",
-                "제육볶음",
-                "들깨시래기지짐",
-                "고추장아찌",
-                "포기김치"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "802kcal",
-              "items": [
-                "마파두부덮밥",
-                "계란국",
-                "명란군만두-제한",
-                "고추장아찌",
-                "포기김치"
+                "참치김치볶음",
+                "[김치-배추:국내산,고추분:중국산",
+                "미역국",
+                "콩나물무침",
+                "깍두기"
               ]
             }
           ],
@@ -86,36 +62,26 @@
           "courses": [
             {
               "name": "메인A",
-              "calories": "781kcal",
+              "calories": "1058kcal",
               "items": [
                 "잡곡밥",
-                "팽이장국",
-                "닭볶음탕",
-                "도토리묵무침",
-                "우엉조림",
-                "깍두기"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "602kcal",
-              "items": [
-                "김치볶음밥",
-                "계란후라이-제한",
-                "팽이장국",
-                "핫도그-제한",
-                "양상추샐러드",
-                "깍두기"
+                "부대찌개",
+                "[모듬햄-계육,돈육:국내산/",
+                "두부-콩:외국산/김치-배추:국",
+                "내산,고추분:중국산]",
+                "미트볼케찹조림",
+                "연근곤약조림",
+                "미역초무침",
+                "깍두기",
+                "보리차"
               ]
             }
           ],
-          "extras": [
-            "도라에몽빵"
-          ]
+          "extras": []
         }
       },
-      "2026-12-15": {
-        "date": "2026-12-15",
+      "2026-12-22": {
+        "date": "2026-12-22",
         "weekday": "화",
         "breakfast": {
           "badges": [],
@@ -125,10 +91,10 @@
               "calories": "688kcal",
               "items": [
                 "잡곡밥",
-                "감자국",
-                "너비아니데리조림",
-                "김가루청포묵무침",
-                "된장깻잎지",
+                "찹스테이크",
+                "매운무국",
+                "어묵볶음",
+                "치커리무침",
                 "포기김치"
               ]
             },
@@ -136,11 +102,11 @@
               "name": "메인C",
               "calories": "689kcal",
               "items": [
-                "식빵&쨈&버터",
-                "스트로베니데니쉬",
-                "씨리얼&옥수수스프",
+                "식빵&잼*버터",
+                "둥근달빵",
+                "씨리얼&감자스프",
                 "양상추샐러드",
-                "삶은계란&소금"
+                "후랑크구이&케찹"
               ]
             }
           ],
@@ -153,23 +119,23 @@
           "courses": [
             {
               "name": "메인A",
-              "calories": "989kcal",
+              "calories": "959kcal",
               "items": [
                 "잡곡밥",
-                "뼈없는감자탕",
-                "가지튀김",
-                "브로콜리버섯볶음",
-                "실곤약무침",
-                "포기김치"
+                "돈육간장불고기",
+                "김치국",
+                "미역줄기볶음",
+                "상추무침",
+                "깍두기"
               ]
             },
             {
               "name": "메인C",
-              "calories": "1096kcal",
+              "calories": "1021kcal",
               "items": [
-                "쌀국수",
-                "메밀전병-제한",
-                "단무지",
+                "떡만두국",
+                "오징어초무침",
+                "브로콜리된장무침",
                 "포기김치",
                 "추가밥"
               ]
@@ -182,57 +148,127 @@
           "courses": [
             {
               "name": "메인A",
-              "calories": "736kcal",
+              "calories": "896kcal",
               "items": [
-                "잡곡밥",
-                "근대된장국",
-                "돼지고기김치볶음",
-                "무나물",
-                "깍두기"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "770kcal",
-              "items": [
-                "나물비빔밥",
-                "계란후라이-제한",
-                "근대된장국",
-                "꽈배기도너츠-제한",
-                "마카로니샐러드",
-                "포기김치"
+                "추억의도시락비빔밥",
+                "유부장국",
+                "미니핫도그&케찹",
+                "무말랭이무침",
+                "포기김치",
+                "캐모마일차"
               ]
             }
           ],
-          "extras": [
-            "매실차"
-          ]
+          "extras": []
         }
       },
-      "2026-12-16": {
-        "date": "2026-12-16",
+      "2026-12-23": {
+        "date": "2026-12-23",
         "weekday": "수",
         "breakfast": {
           "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "728kcal",
+              "calories": "875kcal",
               "items": [
                 "잡곡밥",
-                "열무된장국",
-                "멘치까스-제한",
-                "호박나물",
+                "참치야채볶음",
+                "배추된장국",
+                "감자채볶음",
+                "오이지무침",
                 "포기김치"
               ]
             },
             {
               "name": "메인C",
-              "calories": "757kcal",
+              "calories": "953kcal",
               "items": [
-                "스파이시허브치킨샌드위치",
-                "씨리얼&크림스프",
+                "샌드위치",
+                "씨리얼&야채스프",
                 "양상추샐러드"
+              ]
+            }
+          ],
+          "extras": [
+            "우유(공통)"
+          ]
+        },
+        "lunch": {
+          "badges": [],
+          "courses": [
+            {
+              "name": "메인A",
+              "calories": "738kcal",
+              "items": [
+                "잡곡밥",
+                "치즈매콤닭갈비",
+                "들깨무국",
+                "후랑크야채볶음",
+                "마늘종무침",
+                "포기김치"
+              ]
+            },
+            {
+              "name": "메인C",
+              "calories": "1121kcal",
+              "items": [
+                "돼지순대국밥",
+                "쌀밥",
+                "메밀전병-제한",
+                "풋고추된장무침",
+                "깍두기"
+              ]
+            }
+          ],
+          "extras": []
+        },
+        "dinner": {
+          "badges": [],
+          "courses": [
+            {
+              "name": "메인A",
+              "calories": "1375kcal",
+              "items": [
+                "잔치국수",
+                "야채튀김",
+                "단무지",
+                "포기김치",
+                "추가밥",
+                "사과"
+              ]
+            }
+          ],
+          "extras": []
+        }
+      },
+      "2026-12-24": {
+        "date": "2026-12-24",
+        "weekday": "목",
+        "breakfast": {
+          "badges": [],
+          "courses": [
+            {
+              "name": "메인A",
+              "calories": "651kcal",
+              "items": [
+                "잡곡밥",
+                "언양식불고기&파채",
+                "어묵국",
+                "두부조림",
+                "숙주나물",
+                "포기김치"
+              ]
+            },
+            {
+              "name": "메인C",
+              "calories": "752kcal",
+              "items": [
+                "식빵&잼*버터",
+                "단팥크림빵",
+                "씨리얼&크림스프",
+                "푸실리샐러드",
+                "삶은계란&소금"
               ]
             }
           ],
@@ -248,174 +284,83 @@
               "calories": "991kcal",
               "items": [
                 "잡곡밥",
-                "콩비지찌개",
-                "고기산적케찹조림",
-                "미역초장무침",
-                "간장마늘종지",
-                "포기김치"
+                "동태매운탕[동태:",
+                "미국산/두부-콩:외국산]",
+                "동그랑땡전&케찹",
+                "다시마채무침",
+                "콩조림",
+                "깍두기"
               ]
             },
             {
               "name": "메인C",
-              "calories": "880kcal",
+              "calories": "986kcal",
               "items": [
-                "얼큰칼국수",
-                "생선까스&타르소스-제한",
+                "야채볶음밥&짜장소스",
+                "우동국물",
+                "양장피",
                 "단무지",
-                "포기김치",
-                "추가밥"
+                "포기김치"
               ]
             }
           ],
           "extras": []
         },
         "dinner": {
-          "badges": [
-            "이벤트특식"
-          ],
-          "courses": [
-            {
-              "name": "메인A",
-              "calories": "901kcal",
-              "items": [
-                "쌀밥",
-                "시금치된장국",
-                "삼겹살볶음",
-                "비빔당면",
-                "상추쌈&쌈장",
-                "포기김치"
-              ]
-            }
-          ],
-          "extras": [
-            "바나나"
-          ]
-        }
-      },
-      "2026-12-17": {
-        "date": "2026-12-17",
-        "weekday": "목",
-        "breakfast": {
           "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "651kcal",
+              "calories": "874kcal",
               "items": [
-                "잡곡밥",
-                "김치국",
-                "돼지갈비찜",
-                "멸치조림",
-                "무말랭이무침",
-                "포기김치"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "752kcal",
-              "items": [
-                "식빵&쨈&버터",
-                "땅콩크림빵",
-                "씨리얼&양송이스프",
-                "푸실리샐러드",
-                "계란찜"
-              ]
-            }
-          ],
-          "extras": [
-            "우유(공통)"
-          ]
-        },
-        "lunch": {
-          "badges": [],
-          "courses": [
-            {
-              "name": "메인A",
-              "calories": "770kcal",
-              "items": [
-                "잡곡밥",
-                "냉이된장국",
-                "돈육데리야끼볶음",
-                "양파링튀김-제한",
-                "청경채무침",
-                "포기김치"
-              ]
-            },
-            {
-              "name": "메인C",
-              "calories": "971kcal",
-              "items": [
-                "짜장면",
-                "탕수육",
-                "단무지",
+                "크림스파게티",
+                "매운콩나물국",
+                "왕새우튀김",
+                "양상추샐러드",
+                "오이피클",
                 "포기김치",
-                "추가밥"
+                "추가밥",
+                "귤"
               ]
             }
           ],
           "extras": []
-        },
-        "dinner": {
-          "badges": [
-            "선호메뉴"
-          ],
-          "courses": [
-            {
-              "name": "메인A",
-              "calories": "770kcal",
-              "items": [
-                "갈비탕",
-                "쌀밥",
-                "왕만두-제한",
-                "콩나물무침",
-                "포기김치"
-              ]
-            }
-          ],
-          "extras": [
-            "귤"
-          ]
         }
       },
-      "2026-12-18": {
-        "date": "2026-12-18",
+      "2026-12-25": {
+        "date": "2026-12-25",
         "weekday": "금",
         "breakfast": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
               "calories": "748kcal",
               "items": [
-                "잡곡밥",
-                "사골국",
-                "소떡소떡볶음",
-                "땅콩조림",
-                "깐마늘무침",
-                "포기김치"
+                "쌀밥",
+                "청양소시지볶음",
+                "느타리버섯국",
+                "김구이&양념장",
+                "무생채/포기김치9",
+                "식빵&잼&버터&씨리얼&우유"
               ]
             }
           ],
-          "extras": [
-            "우유(공통)"
-          ]
+          "extras": []
         },
         "lunch": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "1119kcal",
+              "calories": "975kcal",
               "items": [
-                "잡곡밥",
-                "두부된장국",
-                "소고기불고기",
-                "연근조림",
-                "오복지무침",
+                "쌀밥",
+                "돈까스",
+                "옥수수스프",
+                "모닝빵&딸기잼",
+                "양배추샐러드",
+                "오이피클",
                 "포기김치"
               ]
             }
@@ -427,59 +372,56 @@
           "courses": [
             {
               "name": "메인A",
-              "calories": "901kcal",
+              "calories": "959kcal",
               "items": [
-                "잡곡밥",
-                "미역국",
-                "매콤닭갈비",
-                "볼어묵조림",
-                "빨간궁채나물",
-                "포기김치"
+                "쌀밥",
+                "제육야채볶음",
+                "열무된장국",
+                "브로콜리맛살볶음",
+                "치커리무침",
+                "포기김치",
+                "미니케익"
               ]
             }
           ],
           "extras": []
         }
       },
-      "2026-12-19": {
-        "date": "2026-12-19",
+      "2026-12-26": {
+        "date": "2026-12-26",
         "weekday": "토",
         "breakfast": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "940kcal",
+              "calories": "890kcal",
               "items": [
                 "쌀밥",
-                "순두부국",
-                "떡갈비구이&머스",
-                "매운사각어묵",
-                "치커리무침",
-                "포기김치"
+                "순대야채볶음",
+                "시래기된장국",
+                "청포묵무침",
+                "깻잎지무침",
+                "포기김치",
+                "식빵&잼&버터&씨리얼&우유"
               ]
             }
           ],
-          "extras": [
-            "우유(공통)"
-          ]
+          "extras": []
         },
         "lunch": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "861kcal",
+              "calories": "981kcal",
               "items": [
                 "쌀밥",
-                "돈육김치찌개",
-                "해물완자조림",
-                "건파래볶음",
-                "고들빼기무침",
+                "돼지고기김치찌개",
+                "[김치-배추:국내산,고추분:중국",
+                "산/돈육:미국산/두부-콩:외국산]",
+                "새우까스&타르소스",
+                "깐마늘절임",
                 "깍두기"
               ]
             }
@@ -487,85 +429,74 @@
           "extras": []
         },
         "dinner": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "693kcal",
+              "calories": "893kcal",
               "items": [
-                "참치굴소스볶음밥",
-                "얼갈이배추된장국",
-                "치킨강정",
-                "푸실리샐러드",
-                "포기김치",
-                "요구르트"
+                "삼겹살깍두기볶음밥",
+                "우동국물1",
+                "계란후라이-제한",
+                "야채까스-제한",
+                "청경채무침",
+                "포기김치"
               ]
             }
           ],
           "extras": []
         }
       },
-      "2026-12-20": {
-        "date": "2026-12-20",
+      "2026-12-27": {
+        "date": "2026-12-27",
         "weekday": "일",
         "breakfast": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "738kcal",
+              "calories": "838kcal",
               "items": [
                 "쌀밥",
-                "느타리버섯국",
-                "고추참치",
-                "브로콜리햄볶음",
-                "숙주나물",
-                "포기김치"
+                "감자국",
+                "고등어구이",
+                "계란찜",
+                "고추지13",
+                "포기김치",
+                "식빵&잼&버터&씨리얼&우유"
               ]
             }
           ],
-          "extras": [
-            "우유(공통)"
-          ]
+          "extras": []
         },
         "lunch": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
               "calories": "864kcal",
               "items": [
-                "콩나물밥&양념장",
-                "호박고추장국",
-                "새우까스*타르",
-                "김구이&양념장",
-                "상추무침",
-                "포기김치"
+                "쌀밥",
+                "고기산적케찹조림",
+                "향야채무침",
+                "깍두기"
               ]
             }
           ],
           "extras": []
         },
         "dinner": {
-          "badges": [
-            "판매식"
-          ],
+          "badges": [],
           "courses": [
             {
               "name": "메인A",
-              "calories": "793kcal",
+              "calories": "833kcal",
               "items": [
                 "쌀밥",
-                "매운어묵국",
-                "제육볶음",
-                "감자조림",
-                "다시마쌈&초장",
+                "닭볶음탕",
+                "들깨무국",
+                "건파래볶음",
+                "궁채절임",
                 "포기김치"
               ]
             }
@@ -581,73 +512,31 @@
     "hours": {
       "lunch": "11:30~13:30 (평일 운영)"
     },
-    "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.14&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+    "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.21&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
     "week_dates": [
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20"
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
     ],
     "days": {
-      "2026-12-14": {
-        "date": "2026-12-14",
+      "2026-12-21": {
+        "date": "2026-12-21",
         "weekday": "월",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.14&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.21&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
         "lunch": {
           "courses": [
             {
               "name": "정식",
               "price": "6,000원",
               "items": [
-                "해물짬뽕국",
-                "짜장볶음우동",
-                "맛쵸킹탕수육",
-                "떠먹는 요거트",
-                "단무지"
-              ]
-            }
-          ],
-          "closed": false
-        }
-      },
-      "2026-12-15": {
-        "date": "2026-12-15",
-        "weekday": "화",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.15&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
-        "lunch": {
-          "courses": [
-            {
-              "name": "정식",
-              "price": "6,000원",
-              "items": [
-                "등심돈까스",
-                "맑은우동국물",
-                "크림소스팬네파스타",
-                "나쵸샐러드",
-                "단무지"
-              ]
-            }
-          ],
-          "closed": false
-        }
-      },
-      "2026-12-16": {
-        "date": "2026-12-16",
-        "weekday": "수",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.16&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
-        "lunch": {
-          "courses": [
-            {
-              "name": "정식",
-              "price": "6,000원",
-              "items": [
-                "닭곰탕",
-                "바싹불고기육전",
-                "떡잡채",
-                "카레소스",
+                "부대찌개",
+                "미니돈까스강정",
+                "꽃맛살샐러드",
+                "감자조림",
                 "깍두기"
               ]
             }
@@ -655,61 +544,90 @@
           "closed": false
         }
       },
-      "2026-12-17": {
-        "date": "2026-12-17",
+      "2026-12-22": {
+        "date": "2026-12-22",
+        "weekday": "화",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.22&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "장조림버터계란밥",
+                "맑은우동국물",
+                "크림카레떡볶이",
+                "춘권튀김",
+                "깍두기"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-23": {
+        "date": "2026-12-23",
+        "weekday": "수",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.23&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [
+            {
+              "name": "정식",
+              "price": "6,000원",
+              "items": [
+                "소고기해장국",
+                "닭간장조림",
+                "천사채샐러드",
+                "깍두기"
+              ]
+            }
+          ],
+          "closed": false
+        }
+      },
+      "2026-12-24": {
+        "date": "2026-12-24",
         "weekday": "목",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.17&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.24&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
         "lunch": {
           "courses": [
             {
               "name": "정식",
               "price": "6,000원",
               "items": [
-                "치즈닭갈비덮밥",
-                "유부된장국",
-                "들기름비빔우동",
-                "회오리감자",
-                "단무지"
+                "치즈제육덮밥",
+                "맑은우동국물",
+                "뿌링클치킨믹스",
+                "푸실리샐러드",
+                "배추김치"
               ]
             }
           ],
           "closed": false
         }
       },
-      "2026-12-18": {
-        "date": "2026-12-18",
+      "2026-12-25": {
+        "date": "2026-12-25",
         "weekday": "금",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.18&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
-        "lunch": {
-          "courses": [
-            {
-              "name": "정식",
-              "price": "6,000원",
-              "items": [
-                "베테랑칼국수",
-                "작은밥",
-                "소떡소떡볶음",
-                "순대야채볶음",
-                "단무지"
-              ]
-            }
-          ],
-          "closed": false
-        }
-      },
-      "2026-12-19": {
-        "date": "2026-12-19",
-        "weekday": "토",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.19&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.25&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
         "lunch": {
           "courses": [],
           "closed": true
         }
       },
-      "2026-12-20": {
-        "date": "2026-12-20",
+      "2026-12-26": {
+        "date": "2026-12-26",
+        "weekday": "토",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.26&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "lunch": {
+          "courses": [],
+          "closed": true
+        }
+      },
+      "2026-12-27": {
+        "date": "2026-12-27",
         "weekday": "일",
-        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.20&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
+        "source_url": "https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=2026.12.27&searchLang=OCL04.10&searchView=cafeteria&searchCafeteria=OCL03.02&Language_gb=OCL04.10",
         "lunch": {
           "courses": [],
           "closed": true
